@@ -1,0 +1,774 @@
+Fix alignment for filter option inner inner .filter-option-inner-inner {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+}
+
+.filter-option-inner-inner img {
+    flex-shrink: 0;
+    vertical-align: middle;
+    margin-right: 0 !important;
+    padding-right: 0;
+}
+
+.filter-option-inner-inner span {
+    line-height: 1;
+    vertical-align: middle;
+    margin-left: 0 !important;
+    padding-left: 0;
+}
+
+/* Ensure proper alignment in dropdown */
+.filter-option-inner {
+    display: flex;
+    align-items: center;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* SelectPickerImg alignment fixes */
+.SelectPickerImg {
+    flex-shrink: 0;
+    vertical-align: middle;
+    height: 20px;
+    width: auto;
+}
+
+/* Bootstrap select dropdown alignment */
+.bootstrap-select .filter-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.bootstrap-select .filter-option-inner {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.bootstrap-select .filter-option-inner-inner {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    width: 100%;
+}
+
+/* Dropdown button alignment */
+.dropdown-toggle.btn-light {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.dropdown-toggle.btn-light::after {
+    margin-left: auto;
+}
+
+/* Option content alignment */
+.dropdown-menu .filter-option-inner-inner {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    padding: 8px 0;
+}
+
+/* Remove any existing margins that might be causing spacing issues */
+.bootstrap-select .filter-option-inner-inner img,
+.bootstrap-select .filter-option-inner-inner span {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ============================================
+   SUPER PREMIUM FORM STYLING
+   ============================================ */
+
+/* Premium NUC Currency Badge */
+#CreateCollectible .nuc-currency-badge {
+    background: linear-gradient(135deg, #1BD3ED 0%, #3CDFD5 100%);
+    border: none !important;
+    color: #1a202c;
+    padding: 0.875rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 800;
+    font-size: 1.0625rem;
+    letter-spacing: 0.03em;
+    box-shadow:
+        0 4px 15px rgba(60, 223, 213, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+#CreateCollectible .nuc-currency-badge:hover {
+    box-shadow:
+        0 6px 25px rgba(60, 223, 213, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+#CreateCollectible .nuc-currency-badge img {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+}
+
+/* Enhanced Form Controls */
+#CreateCollectible .form-control {
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.125rem 1.5rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    background: linear-gradient(to bottom, #ffffff, #fafafa);
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+#CreateCollectible .form-control:hover {
+    border-color: #cbd5e0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    background: #ffffff;
+}
+
+#CreateCollectible .form-control:focus {
+    border-color: #3CDFD5;
+    box-shadow:
+        0 0 0 5px rgba(60, 223, 213, 0.15),
+        0 6px 25px rgba(60, 223, 213, 0.2),
+        inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    background: #ffffff;
+}
+
+#CreateCollectible .form-control::placeholder {
+    color: #a0aec0;
+    font-weight: 500;
+}
+
+/* Premium Labels */
+#CreateCollectible .form-label {
+    font-weight: 800;
+    color: #1a202c;
+    margin-bottom: 0.875rem;
+    font-size: 1.0625rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#CreateCollectible .form-label small {
+    font-weight: 600;
+    color: #718096;
+    font-size: 0.875rem;
+}
+
+/* Enhanced Upload Area */
+#CreateCollectible .UploadFileAreaSmall {
+    border: 3px dashed #cbd5e0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(60, 223, 213, 0.03), rgba(27, 211, 237, 0.03));
+    transition: all 0.3s ease;
+    position: relative;
+    min-height: 200px;
+}
+
+#CreateCollectible .UploadFileAreaSmall::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(60, 223, 213, 0.06), rgba(27, 211, 237, 0.06));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+    border-radius: 18px;
+}
+
+#CreateCollectible .UploadFileAreaSmall:hover {
+    border-color: #3CDFD5;
+    background: linear-gradient(135deg, rgba(60, 223, 213, 0.05), rgba(27, 211, 237, 0.05));
+    box-shadow: 0 6px 20px rgba(60, 223, 213, 0.15);
+}
+
+#CreateCollectible .UploadFileAreaSmall:hover::before {
+    opacity: 1;
+}
+
+#CreateCollectible .ajax-upload-dragdrop {
+    width: 100%;
+    height: 100%;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: none !important;
+    background: transparent !important;
+}
+
+#CreateCollectible .ajax-upload-dragdrop .ajax-file-upload {
+    position: relative !important;
+    /* Changed from absolute */
+    width: auto;
+    height: auto;
+    z-index: 5;
+    opacity: 1 !important;
+    /* Make container visible */
+    cursor: default;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+#CreateCollectible .ajax-upload-dragdrop .ajax-file-upload form input {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Make the input cover the whole area */
+#CreateCollectible .UploadFileAreaSmall input[type="file"] {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0 !important;
+    cursor: pointer !important;
+    z-index: 20 !important;
+}
+
+#CreateCollectible .ajax-upload-dragdrop p {
+    font-weight: 700;
+    color: #4a5568;
+    margin: 0;
+    text-align: center;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-size: 0.9375rem;
+}
+
+#CreateCollectible .ajax-upload-dragdrop button {
+    position: relative;
+    z-index: 5;
+    margin: 0;
+    pointer-events: none;
+    /* Let clicks pass through to input if overlay covers it */
+}
+
+/* Super Premium Buttons */
+#CreateCollectible .BtnBlack {
+    border-radius: 14px;
+    padding: 1rem 2.5rem;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: -0.01em;
+    box-shadow: 0 4px 15px rgba(60, 223, 213, 0.2);
+}
+
+#CreateCollectible .BtnBlack::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#CreateCollectible .BtnBlack:hover::before {
+    opacity: 1;
+}
+
+#CreateCollectible .BtnBlack:hover {
+    box-shadow:
+        0 8px 30px rgba(60, 223, 213, 0.3),
+        0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#CreateCollectible .BtnBlack:active {
+    box-shadow: 0 2px 10px rgba(60, 223, 213, 0.2);
+}
+
+#CreateCollectible .BtnBorder {
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1rem 2rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+#CreateCollectible .BtnBorder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(60, 223, 213, 0.05), rgba(27, 211, 237, 0.05));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#CreateCollectible .BtnBorder:hover::before {
+    opacity: 1;
+}
+
+#CreateCollectible .BtnBorder:hover {
+    border-color: #3CDFD5;
+    background: rgba(60, 223, 213, 0.04);
+    box-shadow: 0 6px 20px rgba(60, 223, 213, 0.18);
+}
+
+/* Enhanced Input Group */
+#CreateCollectible .input-group {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+#CreateCollectible .input-group:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+#CreateCollectible .input-group .form-control {
+    border-radius: 14px 0 0 14px;
+    border-right: none;
+}
+
+#CreateCollectible .input-group-text {
+    border: 2px solid #e2e8f0;
+    border-left: none;
+    border-radius: 0 14px 14px 0;
+    background: #f7fafc;
+    padding: 1rem 1.25rem;
+}
+
+#CreateCollectible .input-group:focus-within {
+    box-shadow:
+        0 0 0 4px rgba(60, 223, 213, 0.12),
+        0 4px 20px rgba(60, 223, 213, 0.15);
+}
+
+#CreateCollectible .input-group:focus-within .form-control,
+#CreateCollectible .input-group:focus-within .input-group-text {
+    border-color: #3CDFD5;
+}
+
+#CreateCollectible .input-group:focus-within .input-group-text:not(.nuc-currency-badge) {
+    background: rgba(60, 223, 213, 0.05);
+}
+
+/* Super Premium Preview Box - Simple Image Style */
+#CreateCollectible .PreviewBox {
+    border: none;
+    border-radius: 24px;
+    background: #f7fafc;
+    min-height: 350px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.08),
+        0 4px 12px rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+#CreateCollectible .PreviewBox::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 2px;
+    background: linear-gradient(135deg, rgba(60, 223, 213, 0.3), rgba(27, 211, 237, 0.3));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#CreateCollectible .PreviewBox:hover {
+    box-shadow:
+        0 20px 50px rgba(60, 223, 213, 0.15),
+        0 8px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
+}
+
+#CreateCollectible .preview-media-full {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    position: absolute;
+    inset: 0;
+}
+
+#CreateCollectible .PreviewBox:hover .preview-media-full {
+    transform: scale(1.05);
+}
+
+#CreateCollectible .placeholder-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    color: #cbd5e0;
+    position: relative;
+    z-index: 1;
+}
+
+#CreateCollectible .placeholder-content span {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #a0aec0;
+}
+
+/* Premium Sticky Preview Container */
+#CreateCollectible .PreviewBoxSticky {
+    position: sticky;
+    top: 100px;
+    background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+    padding: 2rem;
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.04),
+        0 1px 3px rgba(0, 0, 0, 0.02);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+#CreateCollectible .PreviewBoxSticky:hover {
+    box-shadow:
+        0 30px 60px rgba(60, 223, 213, 0.1),
+        0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+#CreateCollectible .PreviewBoxSticky .form-label {
+    font-size: 1.125rem;
+    margin-bottom: 1.25rem;
+    color: #1a202c;
+}
+
+/* Enhanced Textarea */
+#CreateCollectible textarea.form-control {
+    resize: vertical;
+    min-height: 130px;
+    line-height: 1.7;
+}
+
+/* Super Premium Alert Styling */
+#CreateCollectible .alert {
+    border-radius: 14px;
+    border: none;
+    padding: 1.125rem 1.5rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+#CreateCollectible .alert::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+#CreateCollectible .alert-danger {
+    background: linear-gradient(135deg, #fee 0%, #fdd 100%);
+    color: #c53030;
+}
+
+#CreateCollectible .alert-danger::before {
+    background: #c53030;
+}
+
+#CreateCollectible .alert-success {
+    background: linear-gradient(135deg, #e6fffa 0%, #d1f5ed 100%);
+    color: #2c7a7b;
+}
+
+#CreateCollectible .alert-success::before {
+    background: #2c7a7b;
+}
+
+/* Form Text Enhancement */
+#CreateCollectible .form-text {
+    color: #718096;
+    font-size: 0.875rem;
+    margin-top: 0.625rem;
+    font-weight: 600;
+}
+
+/* Small Text Enhancement */
+#CreateCollectible small {
+    color: #a0aec0;
+    font-weight: 600;
+}
+
+/* Service Fee Label */
+#CreateCollectible .form-label.GreyColor {
+    font-weight: 600;
+    font-size: 0.9375rem;
+}
+
+/* Enhanced Upload Area - Fixed Text Visibility */
+#CreateCollectible .UploadFileAreaSmall {
+    border: 3px dashed #cbd5e0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(60, 223, 213, 0.03), rgba(27, 211, 237, 0.03));
+    transition: all 0.3s ease;
+    position: relative;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#CreateCollectible .UploadFileAreaSmall:hover {
+    border-color: #3CDFD5;
+    background: linear-gradient(135deg, rgba(60, 223, 213, 0.05), rgba(27, 211, 237, 0.05));
+    box-shadow: 0 6px 20px rgba(60, 223, 213, 0.15);
+}
+
+/* Dark Mode Support */
+body.DarkMode #CreateCollectible .form-control {
+    background: #1a1a1a;
+    border-color: #2d2d2d;
+    color: #ffffff;
+}
+
+body.DarkMode #CreateCollectible .form-control:hover {
+    border-color: #3a3a3a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.DarkMode #CreateCollectible .form-control:focus {
+    border-color: #3CDFD5;
+    background: #1a1a1a;
+    box-shadow:
+        0 0 0 4px rgba(60, 223, 213, 0.2),
+        0 4px 20px rgba(60, 223, 213, 0.2);
+}
+
+body.DarkMode #CreateCollectible .form-label {
+    color: #e2e8f0;
+}
+
+body.DarkMode #CreateCollectible .PreviewBoxSticky {
+    background: linear-gradient(135deg, #1a1a1a 0%, #1e1e1e 100%);
+    border-color: #2d2d2d;
+}
+
+body.DarkMode #CreateCollectible .PreviewBoxSticky:hover {
+    border-color: #3a3a3a;
+    box-shadow:
+        0 12px 40px rgba(60, 223, 213, 0.2),
+        0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+body.DarkMode #CreateCollectible .UploadFileAreaSmall {
+    background: linear-gradient(135deg, rgba(60, 223, 213, 0.04), rgba(27, 211, 237, 0.04));
+    border-color: #2d2d2d;
+}
+
+body.DarkMode #CreateCollectible .input-group-text:not(.nuc-currency-badge) {
+    background: #1a1a1a;
+    border-color: #2d2d2d;
+    color: #e2e8f0;
+}
+
+body.DarkMode #CreateCollectible .BtnBorder {
+    background: #1a1a1a;
+    border-color: #2d2d2d;
+    color: #e2e8f0;
+}
+
+body.DarkMode #CreateCollectible .BtnBorder:hover {
+    border-color: #3CDFD5;
+    background: rgba(60, 223, 213, 0.08);
+}
+
+/* Dark Mode for Simple Preview */
+body.DarkMode #CreateCollectible .PreviewBox {
+    background: #1e1e1e;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+body.DarkMode #CreateCollectible .placeholder-content span {
+    color: #718096;
+}
+
+body.DarkMode #CreateCollectible .preview-image-area {
+    background: #2d2d2d;
+}
+
+body.DarkMode #CreateCollectible .preview-details-area {
+    background: #1e1e1e;
+}
+
+body.DarkMode #CreateCollectible .preview-info-row {
+    border-color: #2d2d2d;
+}
+
+body.DarkMode #CreateCollectible .preview-title {
+    color: #ffffff;
+}
+
+body.DarkMode #CreateCollectible .preview-creator-name {
+    color: #e2e8f0;
+}
+
+body.DarkMode #CreateCollectible .preview-user-avatar {
+    border-color: #1e1e1e;
+}
+
+/* Fix Compatibility Warnings */
+#CreateCollectible .PreviewBox::before {
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+#CreateCollectible .preview-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+#CreateCollectible .preview-price {
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    #CreateCollectible .PreviewBoxSticky {
+        position: relative;
+        top: 0;
+        margin-top: 2rem;
+    }
+
+    #CreateCollectible .form-control {
+        font-size: 16px;
+        /* Prevents zoom on iOS */
+        padding: 0.875rem 1rem;
+    }
+
+    #CreateCollectible .BtnBlack,
+    #CreateCollectible .BtnBorder {
+        width: 100%;
+        padding: 1rem 2rem;
+    }
+
+    #CreateCollectible .nuc-currency-badge {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    #CreateCollectible .nuc-currency-badge img {
+        height: 24px !important;
+    }
+}
+
+/* Smooth Animations - Removed from Sticky to fix scroll */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+#CreateCollectible .form-control {
+    animation: fadeInUp 0.5s ease-out backwards;
+}
+
+#CreateCollectible .form-control:nth-of-type(1) {
+    animation-delay: 0.05s;
+}
+
+#CreateCollectible .form-control:nth-of-type(2) {
+    animation-delay: 0.1s;
+}
+
+#CreateCollectible .form-control:nth-of-type(3) {
+    animation-delay: 0.15s;
+}
+
+#CreateCollectible .form-control:nth-of-type(4) {
+    animation-delay: 0.2s;
+}
+
+/* Heading Enhancement */
+#CreateCollectible h2 {
+    font-weight: 800;
+    color: #1a202c;
+    letter-spacing: -0.03em;
+}
+
+body.DarkMode #CreateCollectible h2 {
+    color: #ffffff;
+}
+
+/* Back Link Enhancement */
+#CreateCollectible .brandnew {
+    transition: all 0.3s ease;
+    padding: 0.5rem 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#CreateCollectible .brandnew:hover {
+    transform: translateX(-4px);
+    color: #3CDFD5;
+}
+
+#CreateCollectible .brandnew svg {
+    transition: transform 0.3s ease;
+}
+
+#CreateCollectible .brandnew:hover svg {
+    transform: translateX(-2px);
+}

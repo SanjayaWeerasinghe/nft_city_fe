@@ -1,0 +1,75 @@
+image: atlassian/default-image:2
+
+pipelines:
+  custom:
+    prod-configurations:
+      - step:
+          name: "Build and deploying on Production"
+          services:
+            - docker
+          script:
+            - apt-get update && apt-get install -y awscli
+            - apt-get update && apt-get install -y apt-transport-https ca-certificates curl
+            - curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
+            - echo "deb [signed-by=/usr/share/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | tee /etc/apt/sources.list.d/kubernetes.list
+            - apt-get update && apt-get install -y kubectl
+            - aws configure set aws_access_key_id ${AWS_ACCESS_KEY_ID}
+            - aws configure set aws_secret_access_key ${AWS_SECRET_ACCESS_KEY}
+            - aws configure set default.region ${AWS_DEFAULT_REGION}
+            - IMAGE="stg-nft-frontend:${BITBUCKET_COMMIT}"
+            - aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin 552230012237.dkr.ecr.ap-southeast-2.amazonaws.com
+            - docker build -t ${IMAGE} .
+            - docker tag ${IMAGE} 552230012237.dkr.ecr.ap-southeast-2.amazonaws.com/${IMAGE}
+            - docker push 552230012237.dkr.ecr.ap-southeast-2.amazonaws.com/${IMAGE}
+            - aws eks --region ap-southeast-2 update-kubeconfig --name eks-stagging
+            - cd k8s/staging && sed -ie "s/BITBUCKET_COMMIT/$(echo $BITBUCKET_COMMIT)/g" nft-frontend-deployment.yaml
+            - kubectl apply -f nft-frontend-deployment.yaml
+  branches:
+    staging:
+      - step:
+          name: "Build and push"
+          services:
+            - docker
+          script:
+            - apt-get update && apt-get install -y awscli
+            - apt-get update && apt-get install -y apt-transport-https ca-certificates curl
+            - curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
+            - echo "deb [signed-by=/usr/share/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | tee /etc/apt/sources.list.d/kubernetes.list
+            - apt-get update && apt-get install -y kubectl
+            - aws configure set aws_access_key_id ${AWS_ACCESS_KEY_ID_STG}
+            - aws configure set aws_secret_access_key ${AWS_SECRET_ACCESS_KEY_STG}
+            - aws configure set default.region ${AWS_DEFAULT_REGION}
+            - IMAGE="stg-nft-frontend:${BITBUCKET_COMMIT}"
+            - aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin 552230012237.dkr.ecr.ap-southeast-2.amazonaws.com
+            - docker build -t ${IMAGE} .
+            - docker tag ${IMAGE} 552230012237.dkr.ecr.ap-southeast-2.amazonaws.com/${IMAGE}
+            - docker push 552230012237.dkr.ecr.ap-southeast-2.amazonaws.com/${IMAGE}
+            - aws eks --region ap-southeast-2 update-kubeconfig --name eks-stagging
+            - cd k8s/staging && sed -ie "s/BITBUCKET_COMMIT/$(echo $BITBUCKET_COMMIT)/g" nft-frontend-deployment.yaml
+            - kubectl apply -f nft-frontend-deployment.yaml
+    development:
+      - step:
+          name: "Build and push"
+          services:
+            - docker
+          script:
+            - apt-get update && apt-get install -y awscli
+            - apt-get update && apt-get install -y apt-transport-https ca-certificates curl
+            - curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
+            - echo "deb [signed-by=/usr/share/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | tee /etc/apt/sources.list.d/kubernetes.list
+            - apt-get update && apt-get install -y kubectl
+            - aws configure set aws_access_key_id ${AWS_ACCESS_KEY_ID_DEV}
+            - aws configure set aws_secret_access_key ${AWS_SECRET_ACCESS_KEY_DEV}
+            - aws configure set default.region ${AWS_DEFAULT_REGION}
+            - IMAGE="nft-frontend:${BITBUCKET_COMMIT}"
+            - aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin 552230012237.dkr.ecr.ap-southeast-2.amazonaws.com
+            - docker build -t ${IMAGE} .
+            - docker tag ${IMAGE} 552230012237.dkr.ecr.ap-southeast-2.amazonaws.com/${IMAGE}
+            - docker push 552230012237.dkr.ecr.ap-southeast-2.amazonaws.com/${IMAGE}
+            - aws eks --region ap-southeast-2 update-kubeconfig --name eks-development-cluster 
+            - cd k8s/development && sed -ie "s/BITBUCKET_COMMIT/$(echo $BITBUCKET_COMMIT)/g" nft-frontend-deployment.yaml
+            - kubectl apply -f nft-frontend-deployment.yaml
+definitions:
+  services:
+    docker:
+      memory: 3072

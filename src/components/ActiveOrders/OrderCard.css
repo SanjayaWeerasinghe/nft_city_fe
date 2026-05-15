@@ -1,0 +1,676 @@
+/* Compact Order Row - List/Table Style */
+.order-row {
+  width: 100%;
+  margin-bottom: 10px;
+  animation: fadeInUp 0.4s ease backwards;
+}
+
+/* Staggered animation for rows */
+.order-row:nth-child(1) { animation-delay: 0.05s; }
+.order-row:nth-child(2) { animation-delay: 0.1s; }
+.order-row:nth-child(3) { animation-delay: 0.15s; }
+.order-row:nth-child(4) { animation-delay: 0.2s; }
+.order-row:nth-child(5) { animation-delay: 0.25s; }
+.order-row:nth-child(6) { animation-delay: 0.3s; }
+.order-row:nth-child(7) { animation-delay: 0.35s; }
+.order-row:nth-child(8) { animation-delay: 0.4s; }
+.order-row:nth-child(n+9) { animation-delay: 0.45s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.order-row-inner {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Accent border based on status */
+.order-row-inner::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.order-row-inner:has(.status-active)::before {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+}
+
+.order-row-inner:has(.status-closed)::before {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.order-row-inner:has(.status-cancelled)::before {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+}
+
+.order-row-inner:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  border-color: rgba(17, 207, 243, 0.4);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+}
+
+/* Alternating row colors for better readability */
+.order-row:nth-child(even) .order-row-inner {
+  background: #fafbfc;
+}
+
+.order-row:nth-child(even) .order-row-inner:hover {
+  background: linear-gradient(135deg, #fafbfc 0%, #f3f4f6 100%);
+}
+
+/* NFT Thumbnail - Small */
+.order-nft-thumb {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.order-nft-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(17, 207, 243, 0.2), rgba(105, 239, 183, 0.2));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.order-nft-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.order-nft-thumb:hover {
+  border-color: #11cff3;
+  box-shadow: 0 4px 12px rgba(17, 207, 243, 0.3);
+  transform: scale(1.05);
+}
+
+.order-nft-thumb:hover::after {
+  opacity: 1;
+}
+
+.order-nft-thumb:hover img {
+  transform: scale(1.15);
+}
+
+/* Order Main Info */
+.order-main-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-info-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.order-id-section {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.order-id-label {
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.order-id-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+/* Status Badge - Compact */
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 0 2px currentColor;
+  opacity: 0.3;
+}
+
+.status-active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.15));
+  color: #059669;
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.status-active .status-dot {
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+}
+
+.status-closed {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.15));
+  color: #2563eb;
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.status-closed .status-dot {
+  background: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+.status-cancelled {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.15));
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.status-cancelled .status-dot {
+  background: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3);
+}
+
+.status-default {
+  background: linear-gradient(135deg, rgba(156, 163, 175, 0.15), rgba(107, 114, 128, 0.15));
+  color: #6b7280;
+  border-color: rgba(156, 163, 175, 0.2);
+}
+
+.status-default .status-dot {
+  background: #9ca3af;
+  box-shadow: 0 0 0 2px rgba(156, 163, 175, 0.3);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* NFT Name */
+.order-nft-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 4px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.order-nft-name:hover {
+  color: #11cff3;
+}
+
+/* Meta Row */
+.order-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.meta-item svg {
+  color: #9ca3af;
+}
+
+.meta-divider {
+  color: #d1d5db;
+  font-size: 10px;
+}
+
+/* Price Section */
+.order-price-section {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  background: linear-gradient(135deg, rgba(17, 207, 243, 0.04) 0%, rgba(105, 239, 183, 0.04) 100%);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.order-row-inner:hover .order-price-section {
+  background: linear-gradient(135deg, rgba(17, 207, 243, 0.08) 0%, rgba(105, 239, 183, 0.08) 100%);
+}
+
+.order-price {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1a1a;
+  white-space: nowrap;
+}
+
+.order-price svg {
+  color: #11cff3;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(17, 207, 243, 0.3));
+}
+
+.price-eth {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  margin-left: 2px;
+}
+
+/* Hash Section */
+.order-hash-section {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.03);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.order-row-inner:hover .order-hash-section {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.hash-label {
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.hash-value {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #1a1a1a;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.hash-copy {
+  background: rgba(17, 207, 243, 0.1);
+  border: 1px solid rgba(17, 207, 243, 0.25);
+  color: #11cff3;
+  border-radius: 4px;
+  padding: 4px 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hash-copy:hover {
+  background: rgba(17, 207, 243, 0.2);
+  border-color: rgba(17, 207, 243, 0.4);
+  transform: scale(1.1);
+  box-shadow: 0 2px 6px rgba(17, 207, 243, 0.3);
+}
+
+.hash-copy:active {
+  transform: scale(0.95);
+}
+
+.hash-copy.copied {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #10b981;
+  animation: copied-pulse 0.5s ease;
+}
+
+@keyframes copied-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Action Section */
+.order-action {
+  flex-shrink: 0;
+}
+
+.order-action .btn {
+  white-space: nowrap;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(17, 207, 243, 0.2);
+}
+
+.order-action .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(17, 207, 243, 0.3);
+}
+
+.order-action .btn:active {
+  transform: translateY(0);
+}
+
+/* Dark Mode */
+body.DarkMode .order-row-inner {
+  background: #1e1e2e;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.DarkMode .order-row:nth-child(even) .order-row-inner {
+  background: #252538;
+}
+
+body.DarkMode .order-row-inner:hover {
+  border-color: rgba(17, 207, 243, 0.4);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+}
+
+body.DarkMode .order-row:nth-child(even) .order-row-inner:hover {
+  background: linear-gradient(135deg, #252538 0%, #2d2d45 100%);
+}
+
+body.DarkMode .order-nft-thumb {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.DarkMode .order-nft-thumb:hover {
+  border-color: #11cff3;
+}
+
+body.DarkMode .order-id-label {
+  color: #9ca3af;
+}
+
+body.DarkMode .order-id-value {
+  color: #ffffff;
+}
+
+body.DarkMode .order-nft-name {
+  color: #ffffff;
+}
+
+body.DarkMode .order-nft-name:hover {
+  color: #11cff3;
+}
+
+body.DarkMode .meta-item {
+  color: #9ca3af;
+}
+
+body.DarkMode .meta-divider {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+body.DarkMode .order-price-section {
+  border-left-color: rgba(255, 255, 255, 0.08);
+  border-right-color: rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, rgba(17, 207, 243, 0.08) 0%, rgba(105, 239, 183, 0.08) 100%);
+}
+
+body.DarkMode .order-row-inner:hover .order-price-section {
+  background: linear-gradient(135deg, rgba(17, 207, 243, 0.12) 0%, rgba(105, 239, 183, 0.12) 100%);
+}
+
+body.DarkMode .order-price {
+  color: #ffffff;
+}
+
+body.DarkMode .price-eth {
+  color: #9ca3af;
+}
+
+body.DarkMode .order-hash-section {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+body.DarkMode .hash-label {
+  color: #9ca3af;
+}
+
+body.DarkMode .hash-value {
+  color: #ffffff;
+}
+
+/* Skeleton Styles */
+.skeleton-card {
+  pointer-events: none;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.04) 0%,
+    rgba(0, 0, 0, 0.08) 50%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+body.DarkMode .skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Skeleton Elements */
+.skeleton-row-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.skeleton-thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.skeleton-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.skeleton-id {
+  width: 100px;
+  height: 16px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.skeleton-name {
+  width: 60%;
+  height: 16px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.skeleton-meta {
+  width: 80%;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.skeleton-price {
+  width: 80px;
+  height: 20px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.skeleton-hash {
+  width: 140px;
+  height: 30px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.skeleton-button {
+  width: 100px;
+  height: 32px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .order-hash-section {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .order-row-inner {
+    padding: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .order-nft-thumb {
+    width: 45px;
+    height: 45px;
+  }
+
+  .order-main-info {
+    flex: 1 1 100%;
+    order: 2;
+  }
+
+  .order-price-section {
+    border: none;
+    padding: 0;
+    order: 3;
+  }
+
+  .order-action {
+    order: 4;
+  }
+
+  .order-action .btn {
+    font-size: 12px;
+    padding: 6px 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-row-inner {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .order-nft-thumb {
+    width: 40px;
+    height: 40px;
+  }
+
+  .order-id-value {
+    font-size: 13px;
+  }
+
+  .order-nft-name {
+    font-size: 14px;
+  }
+
+  .order-price {
+    font-size: 15px;
+  }
+
+  .meta-item {
+    font-size: 10px;
+  }
+
+  .order-action .btn {
+    font-size: 11px;
+    padding: 5px 10px !important;
+  }
+}
+
+/* Orders List Container */
+.orders-list {
+  width: 100%;
+}
+
+/* No horizontal grid, all rows stack vertically */
+.orders-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}

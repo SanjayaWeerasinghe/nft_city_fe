@@ -1,0 +1,14 @@
+version: "3"
+
+services:
+  nft-frontend:
+    build: .
+    environment:
+      - REACT_APP_AUTH_SERVICE=https://auth.nftcity.exchange
+      - REACT_APP_LISTING_SERVICE=https://listing.nftcity.exchange
+      - REACT_APP_PROFILE_SERVICE=https://profile.nftcity.exchange
+      - REACT_APP_WALLET_SERVICE=https://wallet.nftcity.exchange
+      - REACT_APP_KYC_REDIRECTION=https://nucoin.com.au/kyc
+      - REACT_APP_DOMAIN_URL=https://nftcity.exchange
+    ports:
+      - 5001:80

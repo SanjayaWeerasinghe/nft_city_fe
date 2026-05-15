@@ -1,0 +1,55 @@
+.ToastPopup .media-body h4 {
+    font-size: 18px;
+}
+
+.Experience .media-left img {
+    width: 70px;
+    border-radius: 100px;
+    height: 70px;
+}
+
+.Experience .media-left {
+    margin-right: 20px;
+}
+
+.Visitors .media-left img {
+    width: 40px;
+    height: 40px;
+    border-radius: 100px;
+}
+
+.Visitors .media-left img {
+    width: 40px;
+    height: 40px;
+    border-radius: 100px;
+}
+  
+.Visitors .media-left {
+    margin-right: 10px;
+}
+  
+.Course .media-left {
+    margin-right: 10px;
+}
+  
+.Course .media-left img {
+    width: 70px;
+    height: 40px;
+}
+
+
+.Experience .media-left img {
+    width: 70px;
+    border-radius: 100px;
+    height: 70px;
+}
+
+.Experience .media {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+    padding-top: 15px;
+  }
+
+.Experience .media-left {
+    margin-right: 20px;
+}

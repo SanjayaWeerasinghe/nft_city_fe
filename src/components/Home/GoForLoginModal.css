@@ -1,0 +1,312 @@
+/* Modal Backdrop */
+.login-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 1040;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Modal Container */
+.login-prompt-modal {
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Modal Content */
+.login-modal-content {
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+/* Close Button */
+.login-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.login-modal-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+/* Icon Wrapper */
+.login-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: scaleIn 0.5s ease-out 0.2s backwards;
+}
+
+.login-icon-bg {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00d4ff 0%, #1BD3ED 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(27, 211, 237, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.login-icon {
+    font-size: 3rem;
+    color: #ffffff;
+}
+
+/* Title */
+.login-modal-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
+    animation: fadeInUp 0.5s ease-out 0.3s backwards;
+}
+
+/* Message */
+.login-modal-message {
+    font-size: 1rem;
+    color: #6c757d;
+    line-height: 1.6;
+    max-width: 400px;
+    margin: 0 auto 1.5rem;
+    animation: fadeInUp 0.5s ease-out 0.4s backwards;
+}
+
+/* Benefits List */
+.login-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 350px;
+    margin: 0 auto;
+    animation: fadeInUp 0.5s ease-out 0.5s backwards;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    background: rgba(27, 211, 237, 0.08);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.benefit-item:hover {
+    background: rgba(27, 211, 237, 0.15);
+    transform: translateX(5px);
+}
+
+.benefit-item i {
+    font-size: 1.25rem;
+    color: #1BD3ED;
+}
+
+.benefit-item span {
+    font-size: 0.95rem;
+    color: #495057;
+    font-weight: 500;
+}
+
+/* Action Buttons */
+.login-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    animation: fadeInUp 0.5s ease-out 0.6s backwards;
+}
+
+.login-btn-primary,
+.login-btn-secondary {
+    width: 100%;
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Primary button uses BtnBlack class from theme */
+.login-btn-primary {
+    border: none;
+}
+
+.login-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(27, 211, 237, 0.4);
+}
+
+.login-btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Secondary button matches the Load More button style */
+.login-btn-secondary {
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #333;
+    cursor: pointer;
+}
+
+.login-btn-secondary:hover {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.2);
+    color: #000;
+    transform: translateY(-2px);
+}
+
+.login-btn-secondary:active {
+    transform: translateY(0);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+    .login-modal-content {
+        border-radius: 16px;
+        margin: 1rem;
+    }
+
+    .login-modal-title {
+        font-size: 1.5rem;
+    }
+
+    .login-modal-message {
+        font-size: 0.95rem;
+    }
+
+    .login-icon-bg {
+        width: 80px;
+        height: 80px;
+    }
+
+    .login-icon {
+        font-size: 2.5rem;
+    }
+
+    .benefit-item {
+        padding: 0.4rem;
+    }
+
+    .benefit-item i {
+        font-size: 1.1rem;
+    }
+
+    .benefit-item span {
+        font-size: 0.875rem;
+    }
+
+    .login-btn-primary,
+    .login-btn-secondary {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+    .login-modal-content {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    }
+
+    .login-modal-title {
+        color: #ffffff;
+    }
+
+    .login-modal-message {
+        color: #b8b8b8;
+    }
+
+    .benefit-item {
+        background: rgba(27, 211, 237, 0.1);
+    }
+
+    .benefit-item:hover {
+        background: rgba(27, 211, 237, 0.15);
+    }
+
+    .benefit-item span {
+        color: #d1d1d1;
+    }
+
+    .login-btn-secondary {
+        color: #b8b8b8;
+        border-color: #404040;
+    }
+
+    .login-btn-secondary:hover {
+        background: #333333;
+        border-color: #505050;
+        color: #ffffff;
+    }
+}
+

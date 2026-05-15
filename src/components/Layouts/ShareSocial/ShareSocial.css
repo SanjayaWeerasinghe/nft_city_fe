@@ -1,0 +1,363 @@
+/* Share Modal Custom Styles */
+.share-modal-custom {
+    max-width: 600px;
+}
+
+.share-modal-content {
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.share-modal-header {
+    background: linear-gradient(242deg, #69efb7 0%, #11cff3 100%);
+    color: white;
+    border: none;
+    padding: 1.5rem 2rem;
+    border-radius: 0;
+}
+
+.share-modal-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.share-modal-icon {
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+}
+
+.share-modal-title {
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin: 0;
+    color: white;
+}
+
+.share-modal-close {
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+.share-modal-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.share-modal-body {
+    padding: 2rem;
+}
+
+/* Copy Link Section */
+.share-copy-link-section {
+    margin-bottom: 2rem;
+}
+
+.share-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.share-copy-link-container {
+    display: flex;
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 8px;
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.share-copy-link-container:focus-within {
+    border-color: #11cff3;
+    box-shadow: 0 0 0 3px rgba(17, 207, 243, 0.1);
+}
+
+.share-link-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    color: #495057;
+    outline: none;
+    font-family: 'Courier New', monospace;
+}
+
+.share-copy-btn {
+    background: linear-gradient(242deg, #69efb7 0%, #11cff3 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.share-copy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(17, 207, 243, 0.3);
+    background: linear-gradient(242deg, #11cff3 0%, #69efb7 100%);
+}
+
+.share-copy-btn:active {
+    transform: translateY(0);
+}
+
+.share-copy-btn.copied {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+}
+
+.share-copy-btn i {
+    font-size: 1rem;
+}
+
+/* Social Share Section */
+.share-social-section {
+    margin-top: 2rem;
+}
+
+.share-social-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 0.75rem;
+}
+
+.share-social-btn {
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.share-social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.share-social-btn:active {
+    transform: translateY(-1px);
+}
+
+.share-btn-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0.75rem;
+    gap: 8px;
+    height: 100%;
+}
+
+.share-btn-content i {
+    font-size: 1.8rem;
+    transition: all 0.3s ease;
+}
+
+.share-btn-content span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Social Button Specific Colors */
+.facebook-btn {
+    border-color: #1877f2;
+}
+
+.facebook-btn:hover {
+    background: #1877f2;
+    border-color: #1877f2;
+}
+
+.facebook-btn .share-btn-content i {
+    color: #1877f2;
+}
+
+.facebook-btn:hover .share-btn-content i,
+.facebook-btn:hover .share-btn-content span {
+    color: white;
+}
+
+.twitter-btn {
+    border-color: #1da1f2;
+}
+
+.twitter-btn:hover {
+    background: #1da1f2;
+    border-color: #1da1f2;
+}
+
+.twitter-btn .share-btn-content i {
+    color: #1da1f2;
+}
+
+.twitter-btn:hover .share-btn-content i,
+.twitter-btn:hover .share-btn-content span {
+    color: white;
+}
+
+.linkedin-btn {
+    border-color: #0077b5;
+}
+
+.linkedin-btn:hover {
+    background: #0077b5;
+    border-color: #0077b5;
+}
+
+.linkedin-btn .share-btn-content i {
+    color: #0077b5;
+}
+
+.linkedin-btn:hover .share-btn-content i,
+.linkedin-btn:hover .share-btn-content span {
+    color: white;
+}
+
+.telegram-btn {
+    border-color: #0088cc;
+}
+
+.telegram-btn:hover {
+    background: #0088cc;
+    border-color: #0088cc;
+}
+
+.telegram-btn .share-btn-content i {
+    color: #0088cc;
+}
+
+.telegram-btn:hover .share-btn-content i,
+.telegram-btn:hover .share-btn-content span {
+    color: white;
+}
+
+.whatsapp-btn {
+    border-color: #25d366;
+}
+
+.whatsapp-btn:hover {
+    background: #25d366;
+    border-color: #25d366;
+}
+
+.whatsapp-btn .share-btn-content i {
+    color: #25d366;
+}
+
+.whatsapp-btn:hover .share-btn-content i,
+.whatsapp-btn:hover .share-btn-content span {
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .share-modal-custom {
+        margin: 1rem;
+        max-width: calc(100% - 2rem);
+    }
+
+    .share-modal-header {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .share-modal-title {
+        font-size: 1.1rem;
+    }
+
+    .share-modal-body {
+        padding: 1.5rem;
+    }
+
+    .share-social-buttons {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+    }
+
+    .share-btn-content {
+        padding: 0.875rem 0.625rem;
+    }
+
+    .share-btn-content i {
+        font-size: 1.5rem;
+    }
+
+    .share-btn-content span {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .share-copy-link-container {
+        flex-direction: column;
+    }
+
+    .share-copy-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .share-social-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Animation for modal entrance */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal.show .share-modal-content {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Copy feedback animation */
+@keyframes checkmark {
+    0% {
+        transform: scale(0.8);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.share-copy-btn.copied i {
+    animation: checkmark 0.3s ease-out;
+}
+

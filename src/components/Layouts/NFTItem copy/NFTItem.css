@@ -1,0 +1,9 @@
+.ImgIcon {
+    object-fit: cover;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 100%;
+    background: #e6e6e6;
+    border: 2px solid white;
+    margin-right: -10px;
+}

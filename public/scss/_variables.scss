@@ -1,0 +1,88 @@
+/*==========================
+     Project Base
+==========================*/
+
+
+$Fsize_12: 12px;
+$Fsize_14: 14px;
+$Fsize_15: 15px;
+$Fsize_16: 16px;
+$Fsize_18: 18px;
+$Fsize_20: 20px;
+$Fsize_24: 24px;
+$Fsize_30: 30px;
+
+$TruenoBold : 'Trueno Bold';
+$TruenoSemiBold : 'Trueno Semibold';
+$TruenoReg : 'Trueno Regular';
+
+$BodyColor: #000000;
+$WhiteColor: #fff;
+$BlackColor: #000;
+$BlueColor: #5540c7;
+$YellowColor: #F9C33D;
+$GreenColor: #0e9e6d;
+$PinkColor: #fd8398;
+$RedColor: #f31717;
+$GreyColor: #737393;
+$BorderBlueColor: #5540c7;
+$BgFullDark: #181A2E;
+$BgDark: #202237;
+$BgWhite: #fff;
+$BgGrey: rgba(4, 4, 5, 0.1);
+$BgBoxes: #27273F;
+$FormText: #7b7b7b;
+
+// Container Size
+$container-max-widths: (
+        sm: 540px,
+        md: 720px,
+        lg: 960px,
+        xl: 1360px,
+        xxl: 1400px
+        //xxl: 1320px
+) !default;
+
+$BgBlueGradient: linear-gradient(242deg, #69EFB7 0%, #11CFF3 100%) 0% 0% no-repeat padding-box;
+$BgBlueGradientReverse: linear-gradient(242deg, #11CFF3 0%, #69EFB7 100%) 0% 0% no-repeat padding-box;
+
+//$BgGradient: linear-gradient(101deg, #28EAFE 0%, #639EEA 42%, #B634CE 100%);
+
+//NavBar/Hover
+$nav-link-font-size:                $Fsize_12 !default;
+$nav-link-hover-color : $BodyColor;
+$nav-link-hover-bg: linear-gradient(0, #1E2035 0%, #27273F 100%);
+$nav-link-hover-border: #3CDFD5;
+$navbar-light-color:                rgba(#000, .55) !default;
+$navbar-light-color-hover:                rgba(#fff, 1) !default;
+$toggler-icon-bg:      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke='#{$navbar-light-color}' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg>") !default;
+$toggler-icon-bg-hover:      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke='#{$navbar-light-color-hover}' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg>") !default;
+$navbar-light-toggler-border-color: rgba(#000, .55) !default;
+
+//Tab Nav Pill
+$nav-link-color : $BlueColor;
+$nav-pills-link-active-bg:       linear-gradient(to left, #1DAEF8 0%, #5B36E4 100%) 0% 0% no-repeat padding-box;
+
+//Border Radius
+$border-radius:               .5rem !default;
+
+//Border Color
+//$border-color:              #a0a0a0   !default;
+$border-grey-color: rgba(4, 4, 5, 0.1);
+
+//Button Shadow on focus
+$btn-focus-box-shadow:        0;
+$btn-box-shadow:              0;
+
+//Accordion Color
+$accordion-button-active-bg: #393955;
+$accordion-border-color: #393955;
+$accordion-bg: transparent;
+$accordion-icon-color:#393955;
+$accordion-icon-active-color: #000;
+
+$dropdown-link-active-bg:           rgba(4, 4, 5, 0.1);
+
+  /*==========================
+        Universal CSS
+  ==========================*/

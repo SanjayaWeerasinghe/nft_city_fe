@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nft-frontend-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      component: nft-frontend
+  template:
+    metadata:
+      labels:
+        component: nft-frontend
+    spec:
+      containers:
+        - name: nft-frontend
+          image: 954958416214.dkr.ecr.ap-southeast-2.amazonaws.com/nft-frontend:1.9.1
+          ports:
+            - containerPort: 80
+          env:
+            - name: PORT
+              value: '80'
+      imagePullSecrets:
+        - name: docker-access-token

@@ -1,0 +1,564 @@
+/* Transfer NFT Modal - Modern & Beautiful Styles */
+
+/* Modal Animation */
+.transfer-nft-modal-content {
+    border-radius: 20px !important;
+    border: none;
+    overflow: hidden;
+    animation: modalSlideUp 0.4s ease-out;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header Icon */
+.transfer-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #000 0%, #333 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+/* Transfer Input */
+.transfer-input {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 12px 45px 12px 16px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+.transfer-input:focus {
+    background-color: #fff;
+    border-color: #000;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.transfer-input.is-valid-custom {
+    border-color: #0e9e6d;
+    background-color: rgba(14, 158, 109, 0.02);
+}
+
+.transfer-input.is-invalid-custom {
+    border-color: #f31717;
+    background-color: rgba(243, 23, 23, 0.02);
+}
+
+.transfer-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Input Loading Spinner */
+.input-loading-spinner {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.input-loading-spinner .spinner-border-sm {
+    width: 1.2rem;
+    height: 1.2rem;
+    border-width: 0.15em;
+}
+
+/* Input Validation Icons */
+.input-validation-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.3rem;
+    animation: iconPop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes iconPop {
+    0% {
+        transform: translateY(-50%) scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(-50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.input-validation-icon.success {
+    color: #0e9e6d;
+}
+
+.input-validation-icon.error {
+    color: #f31717;
+}
+
+/* Error Feedback */
+.error-feedback-custom {
+    color: #f31717;
+    font-size: 0.875rem;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Recipient Error Card */
+.recipient-error-card {
+    background: linear-gradient(135deg, rgba(243, 23, 23, 0.05) 0%, rgba(243, 23, 23, 0.1) 100%);
+    border-left: 4px solid #f31717;
+    padding: 12px 16px;
+    border-radius: 8px;
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.error-icon-badge {
+    width: 32px;
+    height: 32px;
+    background: #f31717;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.recipient-error-card strong {
+    color: #f31717;
+    font-size: 0.9rem;
+}
+
+.recipient-error-card small {
+    color: #dc3545;
+    font-size: 0.85rem;
+}
+
+/* Recipient Verified Card */
+.recipient-verified-card {
+    background: linear-gradient(135deg, rgba(14, 158, 109, 0.05) 0%, rgba(14, 158, 109, 0.1) 100%);
+    border: 2px solid rgba(14, 158, 109, 0.3);
+    padding: 16px;
+    border-radius: 16px;
+    animation: slideDown 0.4s ease-out, successPulse 2s ease-in-out 0.5s;
+}
+
+@keyframes successPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(14, 158, 109, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(14, 158, 109, 0);
+    }
+}
+
+/* Recipient Avatar */
+.recipient-avatar-wrapper {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+.recipient-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0e9e6d;
+}
+
+.recipient-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #000 0%, #333 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.5rem;
+    border: 2px solid #0e9e6d;
+}
+
+.verified-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 20px;
+    height: 20px;
+    background: #0e9e6d;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.6rem;
+    animation: badgePop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.3s both;
+}
+
+@keyframes badgePop {
+    0% {
+        transform: scale(0);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Recipient Info */
+.recipient-username {
+    color: #000;
+    font-size: 1rem;
+}
+
+.verified-label {
+    background: rgba(14, 158, 109, 0.1);
+    color: #0e9e6d;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+}
+
+.recipient-address {
+    background: rgba(0, 0, 0, 0.03);
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    overflow-wrap: break-word;
+    word-break: break-all;
+}
+
+.recipient-address code {
+    color: #495057;
+    font-size: 0.8rem;
+    font-family: 'Courier New', monospace;
+}
+
+/* Transfer Textarea */
+.transfer-textarea {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+    resize: none;
+}
+
+.transfer-textarea:focus {
+    background-color: #fff;
+    border-color: #000;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.transfer-textarea.is-invalid-custom {
+    border-color: #f31717;
+    background-color: rgba(243, 23, 23, 0.02);
+}
+
+.transfer-textarea:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Character Count */
+.character-count {
+    font-weight: 600;
+}
+
+/* Submit Error Card */
+.submit-error-card {
+    background: linear-gradient(135deg, rgba(243, 23, 23, 0.05) 0%, rgba(243, 23, 23, 0.1) 100%);
+    border-left: 4px solid #f31717;
+    padding: 16px;
+    border-radius: 8px;
+    color: #f31717;
+    animation: slideDown 0.4s ease-out;
+    margin-top: 16px;
+}
+
+.submit-error-card strong {
+    color: #f31717;
+    font-size: 0.95rem;
+}
+
+.submit-error-card span {
+    color: #dc3545;
+    font-size: 0.9rem;
+}
+
+/* Modal Footer */
+.transfer-nft-modal-content .modal-footer {
+    padding: 20px 24px;
+}
+
+/* Button Styles */
+.transfer-nft-modal-content .btn {
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.transfer-nft-modal-content .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.transfer-nft-modal-content .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.transfer-nft-modal-content .btn i {
+    font-size: 0.9rem;
+}
+
+/* Spinner in Button */
+.transfer-nft-modal-content .spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* Dark Mode Support */
+body.DarkMode .transfer-nft-modal-content {
+    background-color: #202237 !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.DarkMode .transfer-nft-modal-content .modal-header,
+body.DarkMode .transfer-nft-modal-content .modal-body,
+body.DarkMode .transfer-nft-modal-content .modal-footer {
+    background-color: #202237;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+body.DarkMode .transfer-nft-modal-content .text-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+body.DarkMode .transfer-input,
+body.DarkMode .transfer-textarea {
+    background-color: #181a2e;
+    border-color: #343a40;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+body.DarkMode .transfer-input:focus,
+body.DarkMode .transfer-textarea:focus {
+    background-color: #27273f;
+    border-color: #fff;
+}
+
+body.DarkMode .transfer-input.is-valid-custom {
+    background-color: rgba(14, 158, 109, 0.1);
+}
+
+body.DarkMode .transfer-input.is-invalid-custom,
+body.DarkMode .transfer-textarea.is-invalid-custom {
+    background-color: rgba(243, 23, 23, 0.1);
+}
+
+body.DarkMode .recipient-verified-card {
+    background: linear-gradient(135deg, rgba(14, 158, 109, 0.1) 0%, rgba(14, 158, 109, 0.15) 100%);
+    border-color: rgba(14, 158, 109, 0.4);
+}
+
+body.DarkMode .recipient-username {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+body.DarkMode .recipient-address {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.DarkMode .recipient-address code {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+body.DarkMode .verified-badge {
+    border-color: #202237;
+}
+
+body.DarkMode .btn-close {
+    filter: invert(1) brightness(2);
+}
+
+body.DarkMode .recipient-error-card,
+body.DarkMode .submit-error-card {
+    background: linear-gradient(135deg, rgba(243, 23, 23, 0.1) 0%, rgba(243, 23, 23, 0.15) 100%);
+}
+
+body.DarkMode .recipient-error-card strong,
+body.DarkMode .submit-error-card strong {
+    color: #ff6b6b;
+}
+
+body.DarkMode .recipient-error-card small,
+body.DarkMode .submit-error-card span {
+    color: #ff8787;
+}
+
+/* Hover Effects */
+.recipient-verified-card {
+    transition: all 0.3s ease;
+}
+
+.recipient-verified-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(14, 158, 109, 0.2);
+}
+
+/* Focus States for Accessibility */
+.transfer-input:focus-visible,
+.transfer-textarea:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .transfer-nft-modal-content .modal-header {
+        padding: 16px;
+    }
+
+    .transfer-nft-modal-content .modal-body {
+        padding: 16px;
+    }
+
+    .transfer-nft-modal-content .modal-footer {
+        padding: 16px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .transfer-nft-modal-content .modal-footer .btn {
+        width: 100%;
+    }
+
+    .transfer-icon-wrapper {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .transfer-nft-modal-content h5 {
+        font-size: 1.1rem;
+    }
+
+    .recipient-avatar-wrapper {
+        width: 48px;
+        height: 48px;
+    }
+
+    .recipient-verified-card {
+        padding: 12px;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .transfer-nft-modal-content,
+    .input-validation-icon,
+    .recipient-error-card,
+    .recipient-verified-card,
+    .error-feedback-custom,
+    .submit-error-card,
+    .verified-badge {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .transfer-nft-modal-content .btn:hover:not(:disabled) {
+        transform: none;
+    }
+
+    .recipient-verified-card:hover {
+        transform: none;
+    }
+}
+
+/* Loading State */
+.transfer-nft-modal-content form.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* Additional Polish */
+.transfer-nft-modal-content .modal-body {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* Custom scrollbar */
+.transfer-nft-modal-content .modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.transfer-nft-modal-content .modal-body::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+
+.transfer-nft-modal-content .modal-body::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.transfer-nft-modal-content .modal-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+body.DarkMode .transfer-nft-modal-content .modal-body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.DarkMode .transfer-nft-modal-content .modal-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+body.DarkMode .transfer-nft-modal-content .modal-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+

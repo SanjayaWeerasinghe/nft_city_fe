@@ -1,0 +1,178 @@
+/* Success Modal - Modern & Beautiful Styles */
+
+/* Modal Content */
+.success-modal-content {
+    border-radius: 20px !important;
+    overflow: hidden;
+    animation: modalSlideUp 0.4s ease-out;
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Success Icon Wrapper */
+.success-icon-wrapper {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+/* Animated Background Circle */
+.success-circle-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.2));
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.6s ease-out;
+}
+
+.success-icon-wrapper.animate .success-circle-bg {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Success Icon Animation */
+.success-icon {
+    position: relative;
+    display: block;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.success-icon-wrapper.animate .success-icon {
+    opacity: 1;
+    transform: scale(1);
+    animation: successBounce 0.6s ease-out 0.3s;
+}
+
+@keyframes successBounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Subtle pulse animation after initial animation */
+@keyframes successPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.success-icon-wrapper.animate .success-icon {
+    animation: successBounce 0.6s ease-out 0.3s, successPulse 2s ease-in-out 1s infinite;
+}
+
+/* Success Message */
+.success-message {
+    animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button Animation */
+.success-modal-content .btn {
+    animation: fadeInUp 0.6s ease-out 0.5s both;
+    transition: all 0.3s ease;
+}
+
+.success-modal-content .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Success Icon Color Enhancement */
+.success-icon.text-success {
+    color: #28a745 !important;
+    filter: drop-shadow(0 4px 8px rgba(40, 167, 69, 0.3));
+}
+
+/* Dark Mode Support */
+body.DarkMode .success-modal-content {
+    background-color: #2a2d31 !important;
+    color: #e9ecef !important;
+}
+
+body.DarkMode .success-modal-content h3,
+body.DarkMode .success-modal-content .text-muted {
+    color: #dee2e6 !important;
+}
+
+body.DarkMode .success-circle-bg {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.15), rgba(40, 167, 69, 0.25));
+}
+
+body.DarkMode .btn-close {
+    filter: invert(1) brightness(2);
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+    .success-modal-content .modal-body {
+        padding: 2rem 1.5rem !important;
+    }
+
+    .success-icon {
+        font-size: 4rem !important;
+    }
+
+    .success-circle-bg {
+        width: 100px;
+        height: 100px;
+    }
+
+    .success-modal-content h3 {
+        font-size: 1.5rem !important;
+    }
+
+    .success-modal-content .btn {
+        min-width: 160px !important;
+        padding: 0.75rem 2rem !important;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .success-modal-content,
+    .success-icon,
+    .success-circle-bg,
+    .success-message,
+    .success-modal-content .btn {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .success-icon-wrapper.animate .success-icon,
+    .success-icon-wrapper.animate .success-circle-bg {
+        opacity: 1;
+        transform: scale(1) translate(-50%, -50%);
+    }
+}

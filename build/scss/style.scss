@@ -1,0 +1,1241 @@
+@import "variables";
+@import "bootstrap-select";
+@import "bootstrap/bootstrap";
+@import "bootstrap-datetimepicker.min";
+@import "bootstrap-datepicker3.min";
+//@import "bootstrap-datepicker.min";
+@import "mixins";
+@import "common";
+@import "slick";
+@import "stylev2";
+
+//Trueno Family
+@font-face {
+    @include fontface($TruenoReg, 'TruenoRg');
+}
+@font-face {
+    @include fontface($TruenoSemiBold, 'TruenoSBd');
+}
+@font-face {
+    @include fontface($TruenoBold, 'TruenoBd');
+}
+
+b, strong {
+    font-family: $TruenoSemiBold;
+    font-weight: normal;
+}
+
+body, html {
+    height: 100%;
+    min-height: 100%;
+}
+
+
+.generated-captcha {
+    font-family: Arial;
+    font-size: 10px;
+
+}
+body {
+    background-color: $BgWhite;
+    font-family: $TruenoReg;
+    font-size: $Fsize_14;
+    color: $BodyColor;
+    overflow-x: hidden;
+    &.DarkMode {
+
+        .top_earning .time i{
+            color: #000000;
+        }
+        main #ItemsProfile .CoverImageBox .BtnBlue:hover{
+            color: black;
+        }
+
+        .WhiteForDarkMode,
+        .TextWhiteOnDarkMode p {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .ResultBox.border-bottom,
+        .ResultBox.border-bottom img.border {
+            border-color: rgba(255, 255, 255, 0.4) !important;
+        }
+
+        .CreateTitle,
+        .input-group-text,
+        .btn {
+            color: #fff;
+        }
+
+        .DatePickerField {
+            background: url("../images/icon-calendar-dark.png") no-repeat 95% center;
+        }
+
+        background-color: rgb(18, 18, 18);
+        color: rgba(255, 255, 255, 0.4);
+
+        .silde-container{
+            background-color: darkslategrey;
+        }
+       .minting{
+           color: #fff;
+       }
+        .color-red{
+            color: #fff;
+        }
+        .sale{
+            color: #fff;
+        }
+        .react-tel-input .country-list{
+            background-color: #121212;
+        }
+        #placeBidModal{
+
+        .input-group-text {
+            background-color: rgba(255, 255, 255, 0.07);
+            .BlueColor {
+                color: #f2f0ff;
+            }
+            .btn-light {
+                background-color: #303032;
+                border-color: #303032;
+                color: #fff;
+                .text-dark {
+                    color: #fff !important;
+                }
+            }
+        }
+        }
+
+        .react-tel-input .country-list .country.highlight,
+        .react-tel-input .country-list .country:hover {
+            background-color: #000;
+        }
+        .header-left-text a{
+            color: #fff;
+        }
+       .btndoat{
+           color: #fff;
+       }
+        select option{
+            background-color: #121212;
+        }
+        .form-control,
+        .css-1s2u09g-control {
+            background-color: rgba(255, 255, 255, 0.07);
+            border-color: #7c7676;
+            color: #fff;
+            @include placeholder {
+                color: rgba(255, 255, 255, 0.5);
+            }
+            &::-webkit-calendar-picker-indicator {
+                filter: invert(1);
+            }
+        }
+        .react-tel-input .form-control {
+            border-color:#7c7676 !important;
+        }
+        .btn-unsave{
+            color: #fff;
+        }
+        #SigningPage {
+            color: #fff;
+            .sidebar {
+                background-color: #121212;
+                form {
+                    .link,
+                    .signup-text {
+                        color: #fff;
+                    }
+                }
+                a {
+                    &.back-to-home-page {
+                        background-color: rgba(255,255,255,0.7);
+                        color: #000000;
+                    }
+                }
+            }
+            .content {
+                .sub-title {
+                    color: rgba(255,255,255,1);
+                }
+                .sub-text {
+                    color: rgba(255,255,255,0.7);
+                }
+            }
+        }
+        #signup {
+            .content {
+                .header-left-text,
+                form .label {
+                    color: rgba(255,255,255,1);
+                }
+            }
+        }
+
+        .about{
+            background: rgb(18, 18, 18);
+            p{
+                color: #fff;
+            }
+        }
+        .top_earning .time p {
+            color: #fff;
+            background-color: #121212;
+        }
+        #ItemDetail .TabArea .nav-tabs {
+            background-color: transparent;
+        }
+        #fileuploader {
+            background-color: rgb(18, 18, 18);
+        }
+        h1, h2, h3, h4, h5, h6 {
+            color: #fff;
+        }
+        .ChangeTheme {
+            .Moon {
+                display: none;
+            }
+            .Sun {
+                display: inline;
+                position: relative;
+                top: -2px;
+            }
+        }
+        .GreySvgFill {
+            path {
+                fill: rgba(255, 255, 255, 0.4);
+            }
+        }
+        .input-group-text {
+            background-color: rgba(255, 255, 255, 0.07);
+            .BlueColor {
+                color: #f2f0ff;
+            }
+            .btn-light {
+                background-color: #121212;
+                border-color: #121212;
+                color: #fff;
+                .text-dark {
+                    color: #fff !important;
+                }
+            }
+        }
+
+        .UploadFileAreaSmall{
+        #fileuploader{
+            border-radius: 10px;
+        }
+        }
+        .input-group-text a{
+            color: #FFFFFF66;
+        }
+        .border-grey-color {
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+      .top_earning{
+          background: #121212;
+          border-radius: 16px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+        #list a{
+            color: rgb(128, 128, 128);
+        }
+        #copyright li a{
+            color: rgb(128, 128, 128);
+
+        }
+        footer #right #list #title{
+            color: #fff;
+        }
+        footer #left #title{
+            color: #fff;
+        }
+        .btnfilter{
+            color: rgb(128, 128, 128);
+        }
+        .btnfilter.active{
+            background-image: linear-gradient(to right, rgb(255, 0, 184) 0%, rgb(100, 161, 255) 50%, rgb(0, 102, 255) 100%);
+            background-size: 200%;
+            color: rgb(255, 255, 255);
+            border: 0px;
+            transition: all 0.5s ease-in-out 0s;
+        }
+        .btnfilter:hover{
+            background-image: linear-gradient(to right, rgb(255, 0, 184) 0%, rgb(100, 161, 255) 50%, rgb(0, 102, 255) 100%);
+            background-size: 200%;
+            color: rgb(255, 255, 255);
+            border: 0px;
+            transition: all 0.5s ease-in-out 0s;
+        }
+        .live_auction .top_earning .time p{
+            background-color: black;
+            color: #fff;
+        }
+        .live_auction .top_earning .time span{
+            background-color: black;
+        }
+        .GreyColor{
+            color: #fff;
+        }
+        .input-group-text{
+            border: none;
+        }
+        .tp img{
+            border: none;
+        }
+        .text-center p{
+            color: #fff;
+        }
+        .card{
+            background-color: #121212;
+        }
+        .table{
+            & > :not(:last-child) > :last-child > * {
+                border-bottom-color:#6A6F77;
+            }
+            thead {
+                color: #fff;
+            }
+            tbody {
+                td {
+                    a {
+                        color: #fff;
+                    }
+                }
+            }
+            color: #fff;
+            border-bottom: 1px solid #6A6F77;
+        }
+        .brandnew{
+            color: #fff;
+        }
+        .tree{
+            color: #fff;
+        }
+        .post-category a{
+            color: black;
+        }
+            header {
+            background:rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(20px);
+            transform: translateZ(0px);
+            .navbar {
+
+                .navbar-nav {
+                    .nav-item .nav-link {
+                        color: rgba(255, 255, 255, 0.5);
+                        &:hover,
+                        &.active {
+                            color: rgba(255, 255, 255, 1);
+                        }
+                        &:before{
+                            /*background: #fff;*/
+                            background-image: linear-gradient(to right, rgb(255, 0, 184) 0%, rgb(100, 161, 255) 50%, rgb(0, 102, 255) 100%);
+                        }
+                    }
+                }
+            }
+        }
+        .silde-container #scol {
+            background-image: none;
+        }
+        .about {
+            .VideoBox {
+                display: none;
+            }
+        }
+        .left-auction-container {
+            background-color: rgba(18, 18, 18, 0.85);
+            /*background-color: rgba(18, 18, 18, 1);*/
+            .TextBox{
+                .buttonra{
+                    color: #fff;
+                }
+                p{
+                    color: #fff;
+                }
+            }
+            .VideoBox {
+                /*background-color: rgba(18, 18, 18, 0.7);*/
+            }
+        }
+        main #ConvertForm .bgwhite{
+            background-color: #121212;
+        }
+        .border-dark,
+        footer,
+        .CopyRight,
+        .nav-tabs,
+        #Swap,
+        .ChangeTheme,
+        .ImgProfile,
+        .border-grey-color{
+            border-color: aqua;
+        }
+        .border-bottom,
+        .border {
+         border-color:  #3CDFD5;
+        }
+        #SearchResult {
+            .BgGrey {
+                background-color: #000;
+            }
+        }
+        .NFTTimer {
+            background-color: rgb(18, 18, 18);
+        }
+        .BtnBorder,
+        .BtnBorderBlack {
+            border-color: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            &:hover,
+            &.active {
+                color: #fff;
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+        }
+        .BtnBlack {
+            background-image: linear-gradient(to right, rgb(255, 0, 184) 0%, rgb(100, 161, 255) 50%, rgb(0, 102, 255) 100%);
+            background-size: 200%;
+            color: rgb(255, 255, 255);
+            border: 0px;
+            transition: all 0.5s ease-in-out 0s;
+            &:hover,
+            &.active {
+                color: #fff;
+                border-color: rgba(255, 255, 255, 0.1);
+            }
+        }
+        footer {
+            .SubscribeInput {
+                border-color: rgba(255, 255, 255, 0.1);
+            }
+            h3,
+            h2 {
+                color: #fff;
+            }
+            ul li a {
+                color: rgba(255, 255, 255, 0.4);
+                &:hover {
+                    color: #fff;
+                }
+            }
+        }
+        .CopyRight,
+        .BlackColor {
+            color: #fff;
+        }
+
+        main {
+            .nav-tabs.BorderBottom .nav-link.active,
+            .nav-tabs.BorderBottom .show > .nav-link {
+                background-color: rgba(255, 255, 255, 0.1);
+                color: #fff;
+            }
+            #ConvertForm {
+                background-color: rgba(18, 18,18, 0.85);
+
+                .nav-pills {
+                    background-color: rgba(255, 255, 255, 0.1);
+                }
+                .tab-content {
+                    background-color: #545454;
+                    .bg-white {
+                        background-color: #121212 !important;
+                        .ColorWhite {
+                            color: #fff;
+                        }
+                    }
+                }
+                .border,
+                .nav-pills .nav-link {
+                    border-color: #545454 !important;
+                }
+                .nav-pills .nav-link {
+                    color: rgba(255, 255, 255, 0.8);
+                    &.active{
+                        background-color: #121212;
+                        color: #fff;
+                    }
+                    &:hover{
+                        background-color: #121212;
+                        color: #fff;
+                    }
+                    .show > .nav-link {
+                        background-color: #545454;
+                        color: #fff;
+                    }
+                }
+            }
+            #Swap {
+                background-image: url("../images/bg-swap-dark.png");
+                color: #000;
+                h1 {
+                    color: #000;
+                }
+            }
+            #CardImages {
+                .ImgBox {
+                    color: #fff;
+                }
+            }
+            #ItemDetail {
+                .ItemButtons {
+                    background: rgba(18, 18, 18, 0.7);
+                }
+            }
+        }
+        #progressbar {
+            .active {
+                color: #fff;
+            }
+        }
+        .DarkModal {
+            .btn-close {
+                box-shadow: none;
+                background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
+            }
+            .modal-content {
+                background-color: #343a40;
+                color: #dee2e6;
+                .modal-header,
+                .modal-footer {
+                    border-color: #121212;
+                }
+            }
+        }
+
+    }
+}
+h1 {
+    font-family: $TruenoBold;
+    font-weight: normal;
+    font-size: 84px;
+}
+h2 {
+    font-family: $TruenoBold;
+    font-size: 40px;
+    font-weight: normal;
+}
+h3 {
+    font-family: $TruenoBold;
+    font-size: 22px;
+    font-weight: normal;
+}
+h4 {
+    font-family: $TruenoBold;
+    font-size: $Fsize_18;
+    font-weight: normal;
+}
+h5 {
+    font-family: $TruenoBold;
+    font-size: $Fsize_16;
+    font-weight: normal;
+}
+h6 {
+    font-family: $TruenoBold;
+    font-size: $Fsize_16;
+    font-weight: normal;
+}
+
+/*--- Style ---*/
+
+.HeadingEllipsis {
+    white-space: nowrap;
+    max-width: 200px;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.border-danger {
+    border:solid 1px red;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+    width: 100%;
+    .navbar {
+        z-index: 5;
+        position: relative;
+        .navbar-brand {
+            max-width: 100px;
+        }
+        .navbar-toggler {
+            border-color: $navbar-light-toggler-border-color;
+            .navbar-toggler-icon {
+                background-image: $toggler-icon-bg;
+            }
+            &:not(.collapsed) {
+                .navbar-toggler-icon {
+                    background-image: $toggler-icon-bg-hover;
+                }
+                background-color: #1BD3ED;
+                box-shadow: none;
+                border-color: #1BD3ED;
+            }
+            &:focus {
+                box-shadow: none;
+            }
+        }
+        .navbar-nav {
+            .nav-item {
+                .nav-link {
+                    font-family: $TruenoSemiBold;
+                    font-size: $Fsize_14;
+                    position: relative;
+                    color:$BodyColor;
+                    text-transform: uppercase;
+                    white-space: nowrap;
+                    &:hover,
+                    &.active {
+                        color: $nav-link-hover-color;
+                        &:before {
+                            background: $nav-link-hover-border;
+                            height: 8px;
+                            content: "";
+                            @include absolute(inherit, inherit, -28px, 0);
+                            display: block;
+                            width: 100%;
+                        }
+                    }
+                    &.active {
+                        /*font-family: $TruenoSemiBold;*/
+                    }
+                }
+            }
+        }
+        #welcome {
+            img {
+                border: 2px solid #3CDFD5;
+                margin-right: 10px;
+                width: 40px;
+            }
+            h6 {
+                letter-spacing: -0.6px;
+                font-size: 14px;
+            }
+        }
+    }
+}
+.fg--search {
+    width: 100%;
+    min-width: 400px;
+    input {
+        background-color: #ECECEC;
+        color: #000000;
+        &:focus + button .fa-search {
+            color: #3CDFD5;
+        }
+        @include placeholder {
+            color: #000000;
+            letter-spacing: -0.56px;
+        }
+    }
+    button {
+        cursor: pointer;
+        font-size: 18px;
+        @include absolute(0, 15px, 0, inherit);
+        color: #a2a2a2;
+    }
+}
+.ImgBox {
+    min-width: 210px;
+    overflow: hidden;
+    &:before {
+        @include absolute(0px, 0, 0, 0px);
+        background: rgba(0, 0, 0, 0.3);
+        content: "";
+    }
+    &:hover {
+        img {
+            -ms-transform: scale(1.2); /* IE 9 */
+            -webkit-transform: scale(1.2); /* Safari 3-8 */
+            transform: scale(1.2);
+        }
+    }
+    h4 {
+        color: #fff;
+    }
+    img {
+        @include transition(all 0.3s ease-in-out);
+    }
+    figcaption {
+        @include absolute(10px, 0, 0, 10px);
+        label {
+            color: rgba(255, 255, 255, 0.7);
+        }
+    }
+}
+.BgLogin {
+    background-color: #f2f2f2;
+}
+.BgBackScreens {
+    background: url("https://crypto.com/nft/assets/images/signin/login-background.jpg") no-repeat right bottom #0b1426;
+    color: #fff;
+    &.SignUp {
+        background: url("https://crypto.com/nft/assets/images/signup/sign-up-background.jpg") no-repeat right bottom / cover #0b1426;
+    }
+    .TextBox {
+        max-width: 500px;
+        width: 100%;
+        font-size: 18px;
+        line-height: normal;
+        text-shadow: 2px 2px #000;
+    }
+}
+main {
+    &.MinHeight {
+        min-height: 600px;
+    }
+    .MarketDataCard {
+        .MarketDataCardImg {
+            width: 100%;
+            object-fit: contain;
+            max-height: 200px;
+            min-height: 200px;
+        }
+        .MarketDataCardImgSquare {
+            /*max-width: 500px;*/
+            max-width: 100%;
+            max-height: 376px;
+            object-fit: cover;
+        }
+    }
+    #CreateCollectible {
+        background-size: cover;
+        background-position: 50% 50%;
+        background-repeat: repeat;
+        background-image: url("../images/bg-explore-section.png");
+        position: relative;
+        overflow: hidden;
+
+        &:before {
+            background: url("../images/img-box.png") no-repeat left top;
+            max-width: 480px;
+            width: 100%;
+            max-height: 280px;
+            height: 100%;
+            content: "";
+            display: block;
+            @include absolute(inherit, 0%, 0%, inherit);
+            z-index: 0;
+        }
+
+        &.SingleNft {
+            &:before {
+                @include absolute(0, inherit, inherit, -20%);
+            }
+        }
+
+        .PreviewBoxSticky {
+            position: sticky;
+            top: 100px;
+            .ProfileImg {
+                max-height: 100px;
+                max-width: 100px;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .PreviewBox {
+                height: 300px;
+                border: 1px dashed #C4C4C4;
+            }
+
+            .BulkImages {
+                .custom-radio {
+                    width: 46%;
+                    .form-check-input {
+                        box-shadow: none;
+                        ~ .form-check-label {
+                            box-shadow: none;
+                            img {
+                                max-width: 100%;
+                                width: 100%;
+                                height: 106px;
+                                object-fit: contain;
+                                border-radius: 5px;
+                                border: 2px dashed #C4C4C4;
+                                background-color: #ECECEC;
+                                padding: 8px;
+                            }
+                        }
+                        &:checked {
+                            ~ .form-check-label {
+                                img {
+                                    border-color: #3CDFD5;
+                                }
+                            }
+                        }
+                    }
+
+                }
+            }
+        }
+        .PlusMinus {
+            position: absolute;
+            right: -18px;
+            bottom: 10px;
+        }
+    }
+    #Swap {
+        background: #8bc2ff url("../images/bg-swap.png") no-repeat left center / cover;
+        border-bottom: solid 1px #dce7f3;
+        border-top: solid 1px #dce7f3;
+        position: relative;
+    }
+    #ConvertForm {
+        background-size: cover;
+        background-position: 50% 50%;
+        background-repeat: repeat;
+        background-image: url("../images/bg-explore-section.png");
+
+        position: relative;
+        overflow: hidden;
+        .VideoBox {
+            background-color: #DEE0DD;
+            width: 100vw;
+            height:100%;
+            z-index: -1;
+            position: absolute;
+            top: 0;
+
+            #top-nft-cube {
+                z-index: -1;
+                object-fit: cover;
+                width: 50vw;
+                height: 100%;
+                position: absolute;
+                top: 0;
+                left: 60%;
+            }
+        }
+        .bgwhite {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        #DiscovernCollect-nftVideo {
+            z-index: 0;
+            object-fit: cover;
+            width: 770px;
+            height: auto;
+            position: absolute;
+            left: -15%;
+            top: 0;
+            /* min-width: 350.77777778vh; */
+            /* height: 100%; */
+            /* min-height: 80.25vw; */
+        }
+
+        /*background-color: #d7d7d7;*/
+        .input-group {
+            /*border: solid 1px #a0a0a0;*/
+            border-radius: 0.5rem;
+        }
+        //background-color: #d7d7d7;
+        .nav-pills {
+            background-color: #e3e3e3;
+            //background-color: #f2f2f2;
+            .nav-link {
+                color: #7a667a;
+                border-bottom: solid 1px #d4d3d3;
+            }
+            .nav-link.active,
+            .nav-link:hover,
+            .show > .nav-link {
+                background: #f1f4f6;
+                color: $BlackColor;
+            }
+        }
+        .tab-content {
+            min-height: 300px;
+        }
+    }
+    #ItemDetail {
+        .ItemBox {
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            img.Detail,
+            video.Detail {
+                max-height: 80%;
+                max-width: 80%;
+            }
+        }
+        .ItemButtons {
+            &:before {
+                @include absolute(0, 0, 0, 0);
+                background: linear-gradient(to right, rgb(12, 80, 255) 0%, rgb(12, 80, 255) 24%, rgb(91, 157, 255) 55.73%, rgb(255, 116, 241) 75%, rgb(255, 116, 241) 100%);
+                height: 5px;
+                content: "";
+                display: block;
+            }
+            position: sticky;
+            bottom: 0px;
+            /*box-shadow: rgb(18 18 18 / 90%) 0px -14px 40px;*/
+            /*border-top: 1px solid rgba(255, 255, 255, 0.1);*/
+            /*background: rgb(18, 18, 18);*/
+            z-index: 10;
+            /*background: rgba(18, 18, 18, 0.7);*/
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            transform: translateZ(0px);
+        }
+        .TabArea {
+            .nav-tabs {
+                position: sticky;
+                top: 0;
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(20px);
+                transform: translateZ(0px);
+            }
+            /*overflow-x: hidden;
+            max-height: 450px;
+
+            overflow-y: auto;
+            scrollbar-color: darkgrey slategrey;
+            scrollbar-width: thin;
+
+            &::-webkit-scrollbar {
+                width: 5px;
+            }
+            &::-webkit-scrollbar-track {
+                -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+            }
+            &::-webkit-scrollbar-thumb {
+                background-color: #1DAEF8;
+                outline: 1px solid slategrey;
+            }*/
+        }
+    }
+    #ItemsProfile {
+        background-size: cover;
+        background-position: 50% 50%;
+        background-repeat: repeat;
+        background-image: url("../images/bg-explore-section.png");
+        .top_earning {
+            margin: 10px;
+        }
+        .CoverImageBox {
+            img {
+                object-fit: cover;
+                max-height: 300px;
+            }
+            &:hover {
+                .BtnBlue {
+                    display: block;
+                }
+            }
+            .BtnBlue {
+                right: 20px;
+                bottom: 20px;
+                display: none;
+                &:hover {
+                    background-color: #fff;
+                }
+            }
+        }
+        .ProfileImg {
+            max-width: 120px;
+            max-height: 120px;
+            object-fit: cover;
+            margin-top: -60px;
+            border: solid 2px $WhiteColor;
+        }
+        .TextEllipsis {
+            white-space: nowrap;
+            width: 200px;
+            border: 1px solid;
+            border-color: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 10px;
+        }
+        .RoundButtonWidth {
+            width: 40px;
+        }
+        .RoundButtonHeight {
+            height: 40px;
+        }
+    }
+    #SearchResult {
+        .ResultBox {
+            .ImgResultNft {
+                max-width: 80px;
+            }
+        }
+    }
+}
+footer {
+    /*background-color: rgba(4, 4, 5, 0.05);*/
+    border-top: 1px solid rgb(230, 230, 230);
+    font-weight: 900;
+    .SubscribeInput {
+        /*border-color: #a0a0a0;*/
+        border-color: rgb(230, 230, 230);
+        background-color: rgba(4, 4, 5, 0.07);
+    }
+    .CopyRight {
+        border-top: 1px solid rgb(230, 230, 230);
+        color: rgba(4, 4, 5, 0.4);
+        font-size: 14px;
+        font-weight: bold;
+        ul {
+            li {
+                a {
+                    color: rgb(128, 128, 128);
+                    &:hover {
+                        color: rgba(4, 4, 5, 0.9);
+                    }
+                }
+            }
+            &.Links {
+                font-size: 20px;
+            }
+        }
+    }
+    ul {
+        li {
+            font-weight: 700;
+            a {
+                color: rgba($BlackColor, 0.5);
+                &:hover {
+                    color: rgba($BlackColor, 1);
+                }
+            }
+        }
+    }
+}
+
+#CreateWalletModal .modal-dialog {
+    max-width: 400px;
+}
+
+#SigningPage {
+    .sidebar {
+        background-color: #fff;
+        background-image:url("../images/Group_1518.png");
+        background-size: cover;
+        a.back-to-home-page {
+            background-color: rgba(255, 255, 255, 1);
+            padding: 9px 15px;
+            text-decoration: none;
+        }
+    }
+
+    .content {
+        background-image: url('../images/5654348.png');
+        background-size: cover;
+
+        .cards {
+            background-image: url('../images/Group_1518.png');
+            background-size: cover;
+            height: 100vh;
+            overflow: hidden;
+        }
+    }
+}
+
+.CreateEmptyCard {
+    background-color: #e9e9e9;
+}
+
+#ErrorPage {
+    overflow: hidden;
+    position: relative;
+    /*&:before {
+        background: url("../images/bg-lines.svg") no-repeat left top;
+        width: 100%;
+        max-width: 823px;
+        height: 767px;
+        display: block;
+        @include absolute (inherit,inherit,-190px,-190px);
+        content: "";
+        z-index: -1;
+    }*/
+}
+/*======================================
+		Responsive START
+======================================*/
+@media only screen and (max-width: 1599px) {
+}
+@include media-breakpoint-down(xxl) {
+    header {
+        .fg--search {
+           min-width:250px;
+        }
+    }
+    .about {
+        font-size: 14px;
+    }
+}
+@include media-breakpoint-down(xl) {
+    header {
+        position: static;
+        .navbar {
+            .navbar-nav {
+                .nav-item {
+                    .nav-link {
+                        &:hover,
+                        &.active {
+                            &:before {
+                                bottom: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .fg--search {
+            min-width:auto;
+        }
+    }
+    main {
+        #CreateCollectible {
+            &:before {
+                content: none;
+            }
+        }
+    }
+    .prev,
+    .next {
+        top: 85%;
+    }
+    #login .content .title {
+        font-size: 35px;
+    }
+}
+@include media-breakpoint-down(lg) {
+    .silde-container #scol .slick-slider-nav {
+        margin-left: 310px;
+    }
+    .silde-container #scol .slick-slider-dots {
+        margin-left: 40px;
+    }
+    body {
+        &.DarkMode {
+            header {
+                .navbar {
+                    .navbar-toggler {
+                        border-color: rgba(255, 255, 255, 0.2);
+                        .navbar-toggler-icon {
+                            background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke='rgba(255, 255, 255, 0.2)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg>");
+                        }
+                    }
+                    .navbar-nav {
+                        .nav-item {
+                            .nav-link {
+                                &:hover,
+                                &.active {
+                                    &:before {
+                                        background-color: #fff;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    main {
+        #ItemDetail {
+            .ItemBox {
+                height: inherit;
+            }
+        }
+    }
+}
+@include media-breakpoint-down(md) {
+    .top_earning.WidthBox {
+        max-width: 240px;
+    }
+}
+@include media-breakpoint-down(sm) {
+    h2 {
+        font-size: 30px;
+    }
+    header {
+        .navbar {
+            .navbar-brand {
+                max-width: 70px;
+            }
+        }
+        .btn-danger {
+            font-size: 12px;
+        }
+    }
+    .border-mob-none {
+        border: none !important;
+    }
+    main {
+        #ConvertForm {
+            .tab-content {
+                min-height: inherit;
+            }
+        }
+    }
+    #progressbar li {
+        font-size: 9px;
+        line-height: 1;
+        word-break: break-word;
+        strong {
+            font-family: $TruenoReg;
+        }
+        &:before {
+            width: 30px;
+            height: 30px;
+            line-height: 24px;
+            font-size: 12px;
+        }
+        &:after {
+            top: 15px;
+        }
+    }
+    /*#msform {
+        word-break: break-all;
+    }*/
+    .silde-container #scol .slick-slider-dots,
+    .silde-container #scol .slick-slider-nav {
+        margin-right: auto;
+        margin-left: auto;
+        display: block;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .left-auction-container {
+        .top_earning {
+            max-width: 290px;
+        }
+        .TextBox p {
+            font-size: 16px;
+            margin-top: 0;
+        }
+    }
+    main #ConvertForm .input-group.FullOnMob {
+        border: solid 1px #86b7fe;
+        border-radius: 0;
+        .form-control {
+            width: 100%;
+            border: 0;
+            border-radius: 0;
+        }
+        .input-group-text {
+            border-radius: 0;
+            display: block;
+            border: 0;
+        }
+    }
+}
+@media only screen and (max-width: 479px) {
+    .UploadFileAreaSmall.Height .ajax-upload-dragdrop .ajax-file-upload {
+        padding-top: 10px;
+    }
+}

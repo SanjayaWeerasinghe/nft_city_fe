@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <link rel="icon" href="%PUBLIC_URL%/favicon.png"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="NFT City - NFT Marketplace"/>
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.png"/>
+
+    <meta property="og:title" content="NFT City - NFT Marketplace" />
+    <meta name="description" content="NFT City, Explore, Buy and Sell awesome NFT's on NFT City Marketplace."/>
+    <meta property="og:url" content="https://nftcity.exchange" />
+    <meta property="og:description" content="NFT City, Explore, Buy and Sell awesome NFT's on NFT City Marketplace." />
+    <meta property="og:image" content="/images/logo.png" />
+
+    <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json"/>
+
+    <!--<link media='all' href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <link href="/css/style.css" rel="stylesheet" type="text/css" media="all">
+    <!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+    <title>NFT City</title>
+</head>
+<body class=""><!--DarkMode-->
+
+<noscript>You need to enable JavaScript to run this app.</noscript>
+
+<div class="h-100" id="root"></div>
+
+<!--
+  This HTML file is a template.
+  If you open it directly in the browser, you will see an empty page.
+
+  You can add webfonts, meta tags, or analytics to this file.
+  The build step will place the bundled scripts into the <body> tag.
+
+  To begin the development, run `npm start` or `yarn start`.
+  To create a production bundle, use `npm run build` or `yarn build`.
+-->
+
+<script src="https://kit.fontawesome.com/4f472b9b00.js" crossorigin="anonymous"></script>
+<script src="/js/jquery.min.js"></script>
+<script src="/js/bootstrap.bundle.min.js"></script>
+<script src="/js/bootstrap-select.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.19.1/moment.min.js"></script>
+<script src="/js/bootstrap-datepicker.min.js"></script>
+<script src="/js/isotope.pkgd.js"></script>
+<script src="/js/jquery.uploadfile.min.js"></script>
+<script src="/js/slick.min.js"></script>
+<script src="/js/jquery.countdown.min.js"></script>
+<!--<script src="js/custom.js"></script>-->
+<script>
+    window.addEventListener('load', function() {
+        // Datepicker
+        /*$('.DatePickerField').datetimepicker({
+            format: 'L',
+            orientation: "top",
+        });*/
+        $('.DatePickerField').datepicker();
+
+        $(".variable").slick({
+            dots: true,
+            infinite: true,
+            lazyLoad: 'ondemand',
+            variableWidth: true,
+            initialSlide: -1,
+            arrows: true,
+            /*prevArrow: $('.prev'),
+            nextArrow: $('.next')*/
+            appendDots: $('.slick-slider-dots'),
+            appendArrows: $('.slick-slider-nav'),
+            prevArrow: '<button class="btn p-0 border-0 bg-transparent me-2" type="button"><i class="fas fa-chevron-circle-left"></i></button>',
+            nextArrow: '<button class="btn p-0 border-0 bg-transparent" type="button"><i class="fas fa-chevron-circle-right"></i></button>',
+        });
+        $(".TopNFTAuction").slick({
+            dots: false,
+            infinite: true,
+            arrows: true,
+            prevArrow: $('.TopNFTAuction_arrowLeft'),
+            nextArrow: $('.TopNFTAuction_arrowRight'),
+            fade: true,
+            cssEase: 'linear',
+        });
+
+        $(function () {
+            function get15dayFromNow() {
+                return new Date(new Date().valueOf() + 11 * 24 * 60 * 60 * 1000);
+            }
+
+            $('#CountDownTime').countdown(get15dayFromNow(), function(event) {
+                var $this = $(this).html(event.strftime(''
+                    + '<li class="me-3 me-sm-5">day%!d <span class="d-block text-white Fsize_44 mt-2">%D</span></li>'
+                    + '<li class="me-3 me-sm-5">hours <span class="d-block text-white Fsize_44 mt-2">%H</span></li>'
+                    + '<li class="me-3 me-sm-5">minutes <span class="d-block text-white Fsize_44 mt-2">%M</span></li>'
+                    + '<li>seconds <span class="d-block text-white Fsize_44 mt-2">%S</span></li>'));
+            });
+        });
+    });
+</script>
+<!--<script>
+    window.addEventListener('load', function() {
+        $('.InitializeSelectPicker').selectpicker();
+        //ToolTip
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+
+        $("#isotopBox").isotope({
+            itemSelector: '.item',
+            layoutMode: 'fitRows',
+        });
+
+        $('#filters button').click(function () {
+            $("#filters button").removeClass("active");
+            $(this).addClass("active");
+            var selector = $(this).attr('data-filter');
+            $("#isotopBox").isotope({
+                filter: selector,
+                animationOptions: {
+                    duration: 750,
+                    easing: 'linear',
+                    queue: false,
+                }
+            });
+            return false;
+        });
+
+        let HomeCarouselItems = document.querySelectorAll('#HomeCarousel .carousel-item');
+        HomeCarouselItems.forEach((el) => {
+            const minPerSlide = 1
+            let next = el.nextElementSibling
+            for (var i = 1; i < minPerSlide; i++) {
+                if (!next) {
+                    // wrap carousel by using first child
+                    next = HomeCarouselItems[0]
+                }
+                let cloneChild = next.cloneNode(true)
+                el.appendChild(cloneChild.children[0])
+                next = next.nextElementSibling
+            }
+        });
+
+        let NFTSlider = document.querySelectorAll('#NFTSlider .carousel-item');
+        NFTSlider.forEach((el) => {
+            const minPerSlide = 6
+            let next = el.nextElementSibling
+            for (var i = 1; i < minPerSlide; i++) {
+                if (!next) {
+                    // wrap carousel by using first child
+                    next = NFTSlider[0]
+                }
+                let cloneChild = next.cloneNode(true)
+                el.appendChild(cloneChild.children[0])
+                next = next.nextElementSibling
+            }
+        });
+    });
+</script>-->
+</body>
+</html>

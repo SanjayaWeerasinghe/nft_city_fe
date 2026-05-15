@@ -1,0 +1,100 @@
+.active-orders-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 10px;
+  }
+  
+  .active-orders-container h2 {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  
+  .orders-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  
+  .order-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    padding: 18px;
+    max-width: 350px;
+    flex: 1 1 320px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: box-shadow 0.2s;
+  }
+  
+  .order-card:hover {
+    box-shadow: 0 4px 18px rgba(0,0,0,0.14);
+  }
+  
+  .nft-preview img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f3f3f3;
+  }
+  
+  .order-info h3 {
+    margin: 0 0 6px 0;
+  }
+  
+  .order-info > div {
+    font-size: 0.95em;
+    margin-bottom: 4px;
+  }
+  
+  .order-info .hash {
+    font-family: monospace;
+    font-size: 0.87em;
+    color: #535bf2;
+  }
+  
+  .loader {
+    text-align: center;
+    font-size: 1.3em;
+    margin: 50px 0;
+  }
+  
+  .empty-state {
+    text-align: center;
+    color: #aaa;
+    font-size: 1.1em;
+    margin: 60px 0 0 0;
+  }
+  
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 30px;
+  }
+  
+  .pagination button {
+    padding: 7px 13px;
+    border: none;
+    background: #f2f2f8;
+    color: #333;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    margin: 0 1.5px;
+    transition: background .15s;
+  }
+  
+  .pagination button.active,
+  .pagination button:hover:not(:disabled) {
+    background: #535bf2;
+    color: white;
+  }
+  
+  .pagination button:disabled {
+    opacity: 0.56;
+    cursor: not-allowed;
+  }

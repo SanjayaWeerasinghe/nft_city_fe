@@ -1,0 +1,371 @@
+/* History Component Styles */
+
+/* Tab pane container */
+#activity.tab-pane {
+  display: block;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+/* Scrollable activity section - Fixed height to prevent page scroll */
+.NftHistory__activity {
+  /* Fixed pixel height - prevents container from expanding with content */
+  height: 400px !important;
+  max-height: 400px !important;
+  min-height: 400px !important;
+  /* mobile/tablet - fixed height prevents expansion */
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 8px 8px 24px 8px;
+  /* Extra bottom padding to ensure Load More button is fully visible */
+  /* scrollbar gutter */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  overscroll-behavior-x: none;
+  /* Prevent scroll from propagating to page - scroll stays within history */
+  position: relative;
+  box-sizing: border-box;
+  /* Force the container to maintain its height */
+  display: block;
+  /* Ensure content doesn't push container height */
+  flex-shrink: 0;
+  background: linear-gradient(to bottom, rgba(247, 250, 252, 0.5), rgba(255, 255, 255, 0.3));
+  border-radius: 16px;
+}
+
+@media (min-width: 576px) {
+  .NftHistory__activity {
+    height: 450px !important;
+    max-height: 450px !important;
+    min-height: 450px !important;
+    padding: 12px 12px 24px 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  .NftHistory__activity {
+    height: 500px !important;
+    max-height: 500px !important;
+    min-height: 500px !important;
+    padding: 16px 16px 24px 16px;
+  }
+}
+
+@media (min-width: 992px) {
+  .NftHistory__activity {
+    height: 550px !important;
+    max-height: 550px !important;
+    min-height: 550px !important;
+    /* desktop - fixed height prevents expansion */
+    padding: 16px 20px 24px 20px;
+  }
+}
+
+/* Custom scrollbar for activity section */
+.NftHistory__activity::-webkit-scrollbar {
+  width: 8px;
+}
+
+.NftHistory__activity::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(17, 207, 243, 0.4), rgba(17, 207, 243, 0.2));
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.NftHistory__activity::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(17, 207, 243, 0.6), rgba(17, 207, 243, 0.3));
+}
+
+.NftHistory__activity::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 10px;
+}
+
+/* Loading State */
+.NftHistory__loadingState {
+  text-align: center;
+}
+
+.NftHistory__loadingSpinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(17, 207, 243, 0.1);
+  border-top-color: #11cff3;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Timeline Container */
+.NftHistory__timeline {
+  position: relative;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 0;
+}
+
+/* Timeline Item */
+.NftHistory__timelineItem {
+  position: relative;
+  padding-left: 50px;
+  margin-bottom: 24px;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  width: 100%;
+  /* Removed animation for now to fix positioning issues */
+  /* animation: fadeInUp 0.3s ease-out both; */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.NftHistory__timelineItem:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.NftHistory__timelineItem:last-child .NftHistory__timelineLine {
+  display: none;
+}
+
+/* Timeline Line */
+.NftHistory__timelineLine {
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  bottom: -24px;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(17, 207, 243, 0.3), rgba(17, 207, 243, 0.1));
+}
+
+/* Timeline Dot */
+.NftHistory__timelineDot {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.NftHistory__timelineItem:hover .NftHistory__timelineDot {
+  transform: scale(1.15);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Timeline Content */
+.NftHistory__timelineContent {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Card */
+.NftHistory__card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 16px 18px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.NftHistory__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(17, 207, 243, 0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.NftHistory__timelineItem:hover .NftHistory__card {
+  transform: translateX(4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  border-color: rgba(17, 207, 243, 0.3);
+}
+
+.NftHistory__timelineItem:hover .NftHistory__card::before {
+  opacity: 1;
+}
+
+/* Card Header */
+.NftHistory__cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Action Badge */
+.NftHistory__actionBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  border: 1.5px solid;
+  transition: all 0.2s ease;
+}
+
+.NftHistory__timelineItem:hover .NftHistory__actionBadge {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Timestamp */
+.NftHistory__timestamp {
+  font-size: 12px;
+  color: #9ca3af;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.NftHistory__timestamp::before {
+  content: '🕒';
+  font-size: 12px;
+}
+
+/* Card Body */
+.NftHistory__cardBody {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .NftHistory__timelineItem {
+    padding-left: 45px;
+    margin-bottom: 20px;
+  }
+
+  .NftHistory__timelineDot {
+    width: 36px;
+    height: 36px;
+    top: 6px;
+  }
+
+  .NftHistory__timelineLine {
+    left: 17px;
+  }
+
+  .NftHistory__card {
+    padding: 14px 16px;
+  }
+
+  .NftHistory__actionBadge {
+    font-size: 12px;
+    padding: 5px 12px;
+  }
+
+  .NftHistory__cardBody {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 576px) {
+  .NftHistory__timelineItem {
+    padding-left: 40px;
+    margin-bottom: 18px;
+  }
+
+  .NftHistory__timelineDot {
+    width: 32px;
+    height: 32px;
+    top: 5px;
+  }
+
+  .NftHistory__timelineDot span {
+    font-size: 14px !important;
+  }
+
+  .NftHistory__timelineLine {
+    left: 15px;
+  }
+
+  .NftHistory__card {
+    padding: 12px 14px;
+  }
+
+  .NftHistory__actionBadge {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  .NftHistory__cardBody {
+    font-size: 12px;
+  }
+
+  .NftHistory__timestamp {
+    font-size: 11px;
+  }
+
+  .NftHistory__cardHeader {
+    margin-bottom: 10px;
+  }
+}
+
+/* Smooth scroll behavior */
+@media (prefers-reduced-motion: no-preference) {
+  .NftHistory__activity {
+    scroll-behavior: smooth;
+  }
+}
+

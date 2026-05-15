@@ -1,0 +1,701 @@
+/* NFT Steps Modal - Modern & Beautiful Styles */
+
+/* Modal Animation */
+.nft-steps-modal-content {
+    border-radius: 20px !important;
+    border: none;
+    overflow: hidden;
+    animation: modalFadeIn 0.4s ease-out;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    /* Let modal grow naturally up to viewport limits */
+    max-height: calc(100vh - 20px);
+    display: flex;
+    flex-direction: column;
+    margin: 10px auto;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Header Icon */
+.steps-modal-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #000 0%, #333 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.steps-modal-icon-wrapper .fa-check-circle {
+    color: #0e9e6d;
+    filter: drop-shadow(0 0 8px rgba(14, 158, 109, 0.4));
+}
+
+.steps-modal-icon-wrapper .fa-exclamation-triangle {
+    color: #f31717;
+    filter: drop-shadow(0 0 8px rgba(243, 23, 23, 0.4));
+}
+
+/* Modal Body Scrolling - Only when content exceeds available space */
+.modal-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    /* Natural height - scrollbar only appears when content overflows */
+    max-height: calc(100vh - 200px);
+}
+
+/* Modern Progress Bar */
+.modern-progress-bar-container {
+    padding: 24px 0;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.progress-steps-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.progress-step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+}
+
+.progress-step-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #f8f9fa;
+    border: 3px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: #adb5bd;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.progress-step-circle.active {
+    background: linear-gradient(135deg, #000 0%, #333 100%);
+    border-color: #000;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: stepActivate 0.5s ease-out;
+}
+
+@keyframes stepActivate {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.progress-step-circle.current {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 0 0 rgba(0, 0, 0, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 0 10px rgba(0, 0, 0, 0);
+    }
+}
+
+.progress-step-circle i {
+    transition: transform 0.3s ease;
+}
+
+.progress-step-circle.active i {
+    transform: scale(1);
+}
+
+.progress-step-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #adb5bd;
+    transition: color 0.3s ease;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.progress-step-label.active {
+    color: #000;
+}
+
+.progress-step-line {
+    flex: 1;
+    height: 3px;
+    background: #e9ecef;
+    margin: 0 -8px;
+    transition: background 0.4s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.progress-step-line.active {
+    background: linear-gradient(90deg, #000 0%, #333 100%);
+    animation: lineExpand 0.5s ease-out;
+}
+
+@keyframes lineExpand {
+    from {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* Step Content Wrapper */
+.step-content-wrapper {
+    padding: 32px 24px;
+    animation: contentFadeIn 0.5s ease-out;
+}
+
+@keyframes contentFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading State */
+.step-loading-state {
+    text-align: center;
+}
+
+.loading-spinner-wrapper {
+    margin: 0 auto 24px;
+    width: 80px;
+    height: 80px;
+    position: relative;
+}
+
+.custom-spinner {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 4px solid #f8f9fa;
+    border-top-color: #000;
+    border-right-color: #333;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.step-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #000;
+}
+
+.step-description {
+    font-size: 1rem;
+    color: #6c757d;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Success State */
+.success-state {
+    text-align: center;
+}
+
+.success-icon-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.success-circle-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, rgba(14, 158, 109, 0.1), rgba(14, 158, 109, 0.2));
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.success-state.animate .success-circle-bg {
+    animation: successCircle 0.8s ease-out forwards;
+}
+
+@keyframes successCircle {
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.success-icon {
+    position: relative;
+    font-size: 5rem;
+    color: #0e9e6d;
+    opacity: 0;
+    transform: scale(0);
+    filter: drop-shadow(0 4px 12px rgba(14, 158, 109, 0.3));
+}
+
+.success-state.animate .success-icon {
+    animation: successIcon 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.2s forwards;
+}
+
+@keyframes successIcon {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.success-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 8px;
+    animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.success-subtitle {
+    font-size: 1rem;
+    color: #6c757d;
+    margin-bottom: 24px;
+    animation: fadeInUp 0.6s ease-out 0.5s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Transaction Details Card */
+.transaction-details-card {
+    background: linear-gradient(135deg, rgba(85, 64, 199, 0.03) 0%, rgba(85, 64, 199, 0.08) 100%);
+    border: 2px solid rgba(85, 64, 199, 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 24px 0;
+    animation: fadeInUp 0.6s ease-out 0.6s both;
+}
+
+.detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.detail-row:last-child {
+    margin-bottom: 0;
+}
+
+.detail-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+}
+
+.detail-label i {
+    color: #5540c7;
+}
+
+.detail-value {
+    font-size: 0.95rem;
+    color: #000;
+    word-break: break-all;
+}
+
+.blockchain-link {
+    color: #5540c7;
+    text-decoration: none;
+    font-family: 'Courier New', monospace;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.blockchain-link:hover {
+    color: #4030a0;
+    text-decoration: underline;
+}
+
+.blockchain-link i {
+    font-size: 0.85rem;
+}
+
+.token-id-badge {
+    background: linear-gradient(135deg, #000 0%, #333 100%);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Error State */
+.error-state {
+    text-align: center;
+}
+
+.error-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(243, 23, 23, 0.1), rgba(243, 23, 23, 0.2));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    animation: errorPulse 1s ease-out;
+}
+
+@keyframes errorPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.error-icon-wrapper i {
+    font-size: 2.5rem;
+    color: #f31717;
+}
+
+.error-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f31717;
+    margin-bottom: 16px;
+}
+
+.error-message-box {
+    background: linear-gradient(135deg, rgba(243, 23, 23, 0.05) 0%, rgba(243, 23, 23, 0.1) 100%);
+    border-left: 4px solid #f31717;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 0 auto 24px;
+    max-width: 500px;
+    text-align: left;
+}
+
+.error-message-box p {
+    color: #dc3545;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Button Styles */
+.nft-steps-modal-content .btn {
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    min-width: 180px;
+}
+
+.nft-steps-modal-content .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark Mode Support */
+body.DarkMode .nft-steps-modal-content {
+    background-color: #202237 !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.DarkMode .nft-steps-modal-content .modal-header,
+body.DarkMode .nft-steps-modal-content .modal-body {
+    background-color: #202237;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+body.DarkMode .progress-step-circle {
+    background: #181a2e;
+    border-color: #343a40;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body.DarkMode .progress-step-circle.active {
+    background: linear-gradient(135deg, #fff 0%, #e9ecef 100%);
+    border-color: #fff;
+    color: #000;
+}
+
+body.DarkMode .progress-step-label {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body.DarkMode .progress-step-label.active {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+body.DarkMode .progress-step-line {
+    background: #343a40;
+}
+
+body.DarkMode .progress-step-line.active {
+    background: linear-gradient(90deg, #fff 0%, #e9ecef 100%);
+}
+
+body.DarkMode .step-title,
+body.DarkMode .success-title {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+body.DarkMode .step-description,
+body.DarkMode .success-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+body.DarkMode .custom-spinner {
+    border-color: #343a40;
+    border-top-color: #fff;
+    border-right-color: #e9ecef;
+}
+
+body.DarkMode .transaction-details-card {
+    background: linear-gradient(135deg, rgba(85, 64, 199, 0.1) 0%, rgba(85, 64, 199, 0.15) 100%);
+    border-color: rgba(85, 64, 199, 0.3);
+}
+
+body.DarkMode .detail-value {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+body.DarkMode .blockchain-link {
+    color: #9080e9;
+}
+
+body.DarkMode .blockchain-link:hover {
+    color: #b0a0f9;
+}
+
+body.DarkMode .error-message-box {
+    background: linear-gradient(135deg, rgba(243, 23, 23, 0.1) 0%, rgba(243, 23, 23, 0.15) 100%);
+}
+
+body.DarkMode .error-message-box p {
+    color: #ff6b6b;
+}
+
+/* Responsive Design */
+@media (min-width: 992px) {
+    .modal-lg {
+        max-width: 700px;
+    }
+}
+
+@media (max-width: 991px) {
+    .modal-lg {
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nft-steps-modal-content {
+        margin: 10px;
+    }
+    
+    .nft-steps-modal-content .modal-header,
+    .nft-steps-modal-content .modal-body {
+        padding: 16px;
+    }
+
+    .steps-modal-icon-wrapper {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .progress-step-circle {
+        width: 48px;
+        height: 48px;
+        font-size: 1.1rem;
+    }
+
+    .progress-step-label {
+        font-size: 0.75rem;
+    }
+
+    .step-title,
+    .success-title {
+        font-size: 1.25rem;
+    }
+
+    .success-icon {
+        font-size: 4rem;
+    }
+
+    .step-content-wrapper {
+        padding: 24px 16px;
+    }
+
+    .transaction-details-card {
+        padding: 16px;
+    }
+
+    .nft-steps-modal-content .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .nft-steps-modal-content {
+        margin: 5px;
+        border-radius: 15px !important;
+    }
+    
+    .step-content-wrapper {
+        padding: 16px 12px;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .nft-steps-modal-content,
+    .progress-step-circle,
+    .progress-step-line,
+    .step-content-wrapper,
+    .success-circle-bg,
+    .success-icon,
+    .success-title,
+    .success-subtitle,
+    .transaction-details-card,
+    .error-icon-wrapper {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .progress-step-circle.active,
+    .progress-step-circle.current {
+        animation: none;
+    }
+
+    .success-state.animate .success-icon,
+    .success-state.animate .success-circle-bg {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .nft-steps-modal-content .btn:hover {
+        transform: none;
+    }
+}
+
+/* Additional Polish */
+.steps-content-area {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Custom Scrollbar Styling */
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+    transition: background 0.3s ease;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+.modal-body::-webkit-scrollbar-corner {
+    background: #f1f1f1;
+}
+
+/* Dark mode scrollbar */
+body.DarkMode .modal-body::-webkit-scrollbar-track {
+    background: #2a2d3a;
+}
+
+body.DarkMode .modal-body::-webkit-scrollbar-thumb {
+    background: #4a4d5c;
+}
+
+body.DarkMode .modal-body::-webkit-scrollbar-thumb:hover {
+    background: #5a5d6c;
+}
+
+/* Content Area Improvements */
+.steps-content-area {
+    width: 100%;
+}
+
+.transaction-details-card:last-child {
+    margin-bottom: 0;
+}
+
+/* Ensure content doesn't overflow horizontally */
+.transaction-details-card {
+    overflow: hidden;
+    word-wrap: break-word;
+}
+

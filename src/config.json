@@ -1,0 +1,7 @@
+{
+    "authService" :   "",
+    "listingService" :   "",
+    "profileService" :   "",
+    "walletService" :   "",
+    "mediaURL":   "http://localhost:4001"
+}

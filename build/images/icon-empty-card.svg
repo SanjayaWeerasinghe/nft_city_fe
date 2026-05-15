@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="180.025" viewBox="0 0 144 220.025">
+    <defs>
+        <style>.a,.b{fill:#b5b5b5;}.b,.d{stroke:#b5b5b5;}.c{fill:#b5b5b5;}.d,.f{fill:none;}.e{stroke:none;}</style>
+    </defs>
+    <g transform="translate(-250 -571)">
+        <rect class="a" width="143.716" height="163.886" rx="8" transform="translate(250 571)"/>
+        <g class="b" transform="translate(250 742.916)">
+            <rect class="e" width="95.815" height="11.077" rx="5.538"/>
+            <rect class="f" x="0.5" y="0.5" width="94.815" height="10.077" rx="5.038"/>
+        </g>
+        <rect class="c" width="95.815" height="11.077" rx="2" transform="translate(250 742.916)"/>
+        <rect class="c" width="36.554" height="11.077" rx="2" transform="translate(357.446 742.916)"/>
+        <rect class="c" width="40.985" height="11.077" rx="2" transform="translate(353.015 759.499)"/>
+        <rect class="c" width="58.154" height="8.862" rx="2" transform="translate(335.846 782.163)"/>
+        <rect class="c" width="47.077" height="8.862" rx="2" transform="translate(250 782.163)"/>
+        <rect class="a" width="13.292" height="13.292" rx="6.646" transform="translate(250 758.394)"/>
+        <rect class="a" width="13.292" height="13.292" rx="6.646" transform="translate(258.862 758.394)"/>
+        <rect class="a" width="13.292" height="13.292" rx="6.646" transform="translate(267.723 758.394)"/>
+        <line class="d" x2="143.446" transform="translate(250.277 777.465)"/>
+    </g>
+</svg>

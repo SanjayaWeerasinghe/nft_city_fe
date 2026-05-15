@@ -1,0 +1,1 @@
+export const SET_SHARE_DETAIL = 'SET_SHARE_DETAIL';

@@ -1,0 +1,332 @@
+/* Reactions Container */
+.reactions-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+
+/* Individual Reaction Button */
+.reaction-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  background: linear-gradient(145deg, #ffffff, #f8f9fa);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 20px;
+  line-height: 1;
+  min-width: 52px;
+  overflow: hidden;
+}
+
+.reaction-button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(145deg, #ffffff, #f0f1f3);
+}
+
+.reaction-button:active {
+  transform: translateY(-1px) scale(0.98);
+  transition: all 0.1s ease;
+}
+
+/* Active/Selected Reaction */
+.reaction-button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #764ba2;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4), 0 0 0 3px rgba(102, 126, 234, 0.1);
+  animation: reactionPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.reaction-button.active:hover {
+  background: linear-gradient(135deg, #7c91f7 0%, #8b5ab9 100%);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5), 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+/* Emoji in Button */
+.reaction-emoji {
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  filter: grayscale(30%);
+}
+
+.reaction-button:hover .reaction-emoji {
+  transform: scale(1.2) rotate(5deg);
+  filter: grayscale(0%);
+}
+
+.reaction-button.active .reaction-emoji {
+  filter: grayscale(0%) brightness(1.2);
+  animation: emojiWiggle 0.6s ease;
+}
+
+/* Count Badge */
+.reaction-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6c757d;
+  min-width: 18px;
+  text-align: center;
+  transition: color 0.3s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.reaction-button.active .reaction-count {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.reaction-button:hover .reaction-count {
+  color: #495057;
+}
+
+.reaction-button.active:hover .reaction-count {
+  color: #ffffff;
+}
+
+/* Specific Reaction Colors (when active) */
+.reaction-button.active.reaction-like {
+  background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+  border-color: #3182ce;
+  box-shadow: 0 4px 16px rgba(66, 153, 225, 0.4), 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.reaction-button.active.reaction-love {
+  background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+  border-color: #e53e3e;
+  box-shadow: 0 4px 16px rgba(245, 101, 101, 0.4), 0 0 0 3px rgba(245, 101, 101, 0.1);
+}
+
+.reaction-button.active.reaction-fire {
+  background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+  border-color: #dd6b20;
+  box-shadow: 0 4px 16px rgba(237, 137, 54, 0.4), 0 0 0 3px rgba(237, 137, 54, 0.1);
+}
+
+.reaction-button.active.reaction-party {
+  background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%);
+  border-color: #805ad5;
+  box-shadow: 0 4px 16px rgba(159, 122, 234, 0.4), 0 0 0 3px rgba(159, 122, 234, 0.1);
+}
+
+.reaction-button.active.reaction-dislike {
+  background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+  border-color: #4a5568;
+  box-shadow: 0 4px 16px rgba(113, 128, 150, 0.4), 0 0 0 3px rgba(113, 128, 150, 0.1);
+}
+
+/* Loading State */
+.reaction-button.loading {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.reaction-button.loading::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: rgba(255, 255, 255, 0.5);
+  animation: shimmer 1.5s infinite;
+}
+
+/* View All Link */
+.reactions-view-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  margin-left: auto;
+  color: #6c757d;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.reactions-view-all:hover {
+  color: #495057;
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.reactions-view-all-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  background: rgba(108, 117, 125, 0.1);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 24px;
+}
+
+/* Ripple Effect */
+.reaction-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.reaction-button:active::before {
+  width: 100px;
+  height: 100px;
+}
+
+/* Animations */
+@keyframes reactionPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes emojiWiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+  .reaction-button {
+    padding: 6px 10px;
+    font-size: 18px;
+    min-width: 44px;
+  }
+  
+  .reaction-emoji {
+    font-size: 20px;
+  }
+  
+  .reaction-count {
+    font-size: 12px;
+  }
+  
+  .reactions-container {
+    gap: 8px;
+  }
+  
+  .reactions-view-all {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+/* Accessibility */
+.reaction-button:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Tooltip (Optional Enhancement) */
+.reaction-button[data-tooltip] {
+  position: relative;
+}
+
+.reaction-button[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  animation: tooltipFade 0.3s ease forwards;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+@keyframes tooltipFade {
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px);
+  }
+}
+
+/* Error Message Styling */
+.reactions-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #fee;
+  border: 1px solid #fcc;
+  border-radius: 8px;
+  color: #c33;
+  font-size: 13px;
+  margin-top: 8px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="76" viewBox="0 0 48 76">
+    <defs>
+        <style>.a{fill:#b5b5b5;font-size:13px;font-family:OpenSans, Open
+            Sans;}.b,.e{fill:none;}.b{stroke:#b5b5b5;}.c{fill:#b5b5b5;}.d{stroke:none;}
+        </style>
+    </defs>
+    <g transform="translate(-542 -651)">
+        <text class="a" transform="translate(548 723)">
+            <tspan x="0" y="0">Buyer</tspan>
+        </text>
+        <g class="b" transform="translate(542 651)">
+            <circle class="d" cx="24" cy="24" r="24"/>
+            <circle class="e" cx="24" cy="24" r="23.5"/>
+        </g>
+        <path class="c"
+              d="M10.667,12a6.048,6.048,0,0,0,6.1-6A6.1,6.1,0,0,0,4.571,6,6.048,6.048,0,0,0,10.667,12Zm4.267,1.5h-.8a8.409,8.409,0,0,1-6.943,0H6.4A6.352,6.352,0,0,0,0,19.8v1.95A2.269,2.269,0,0,0,2.286,24H19.048a2.269,2.269,0,0,0,2.286-2.25V19.8A6.352,6.352,0,0,0,14.933,13.5Z"
+              transform="translate(555 663)"/>
+    </g>
+</svg>

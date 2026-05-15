@@ -1,0 +1,582 @@
+/* Modal Overlay */
+.reactions-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 20px;
+  animation: modalOverlayFadeIn 0.3s ease;
+}
+
+@keyframes modalOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Modal Container */
+.reactions-modal {
+  width: min(640px, 100%);
+  max-height: 85vh;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Modal Header */
+.reactions-modal-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.reactions-modal-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 20px;
+  color: #1a202c;
+  letter-spacing: -0.3px;
+}
+
+.reactions-modal-close {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  opacity: 0.6;
+  padding: 0;
+}
+
+.reactions-modal-close:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.05);
+  transform: rotate(90deg);
+}
+
+.reactions-modal-close:active {
+  transform: rotate(90deg) scale(0.9);
+}
+
+/* Tabs Container */
+.reactions-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: #fafbfc;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  position: sticky;
+  top: 73px;
+  z-index: 9;
+}
+
+.reactions-tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.reactions-tabs::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+/* Tab Button */
+.reaction-tab-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 24px;
+  border: 2px solid transparent;
+  background: #ffffff;
+  color: #4a5568;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.reaction-tab-button:hover {
+  background: #f7fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.reaction-tab-button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border-color: #667eea;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px);
+}
+
+.reaction-tab-emoji {
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.reaction-tab-button:hover .reaction-tab-emoji {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+.reaction-tab-button.active .reaction-tab-emoji {
+  animation: tabEmojiPop 0.5s ease;
+}
+
+@keyframes tabEmojiPop {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3) rotate(10deg);
+  }
+}
+
+/* Tab Badge */
+.reaction-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.08);
+  color: #4a5568;
+  transition: all 0.3s ease;
+}
+
+.reaction-tab-button.active .reaction-tab-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* Modal Content */
+.reactions-modal-content {
+  padding: 20px 28px;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.reactions-modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.reactions-modal-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}
+
+.reactions-modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Reactions List */
+.reactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Reaction Item */
+.reaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  animation: reactionItemFadeIn 0.4s ease backwards;
+}
+
+.reaction-item:nth-child(1) { animation-delay: 0.05s; }
+.reaction-item:nth-child(2) { animation-delay: 0.1s; }
+.reaction-item:nth-child(3) { animation-delay: 0.15s; }
+.reaction-item:nth-child(4) { animation-delay: 0.2s; }
+.reaction-item:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes reactionItemFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reaction-item:hover {
+  background: rgba(0, 0, 0, 0.03);
+  transform: translateX(4px);
+}
+
+/* User Info Section */
+.reaction-user-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 14px;
+}
+
+.reaction-avatar-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.reaction-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.reaction-item:hover .reaction-avatar {
+  border-color: #667eea;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.reaction-user-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.reaction-user-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: #2d3748;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reaction-timestamp {
+  font-size: 13px;
+  color: #718096;
+}
+
+/* Reaction Emoji Display */
+.reaction-emoji-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f7fafc, #edf2f7);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.reaction-item:hover .reaction-emoji-display {
+  background: linear-gradient(145deg, #e6fffa, #b2f5ea);
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.reaction-emoji-display span {
+  font-size: 26px;
+  line-height: 1;
+  animation: emojiFloat 3s ease-in-out infinite;
+}
+
+@keyframes emojiFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Loading State */
+.reactions-loading {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.reactions-spinner {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(102, 126, 234, 0.2);
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Load More Button */
+.reactions-load-more-container {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 8px;
+}
+
+.reactions-load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: linear-gradient(145deg, #ffffff, #f7fafc);
+  border: 2px solid rgba(102, 126, 234, 0.2);
+  border-radius: 12px;
+  color: #667eea;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.reactions-load-more-btn:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+}
+
+.reactions-load-more-btn:active {
+  transform: translateY(0);
+}
+
+.reactions-load-more-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Empty State */
+.reactions-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.reactions-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.4;
+  animation: emptyIconFloat 3s ease-in-out infinite;
+}
+
+@keyframes emptyIconFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+.reactions-empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.reactions-empty-message {
+  font-size: 14px;
+  color: #718096;
+}
+
+/* Error State */
+.reactions-error-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.reactions-error-icon {
+  font-size: 48px;
+  color: #f56565;
+  margin-bottom: 16px;
+}
+
+.reactions-error-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.reactions-error-message {
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 20px;
+}
+
+.reactions-retry-btn {
+  padding: 10px 24px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reactions-retry-btn:hover {
+  background: #5568d3;
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .reactions-modal {
+    width: 100%;
+    max-height: 90vh;
+    border-radius: 16px 16px 0 0;
+    animation: modalSlideUpMobile 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes modalSlideUpMobile {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .reactions-modal-header {
+    padding: 20px 20px;
+  }
+
+  .reactions-modal-title {
+    font-size: 18px;
+  }
+
+  .reactions-tabs {
+    padding: 12px 16px;
+  }
+
+  .reaction-tab-button {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .reaction-tab-emoji {
+    font-size: 16px;
+  }
+
+  .reactions-modal-content {
+    padding: 16px 20px;
+  }
+
+  .reaction-item {
+    padding: 12px;
+  }
+
+  .reaction-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .reaction-emoji-display {
+    width: 44px;
+    height: 44px;
+  }
+
+  .reaction-emoji-display span {
+    font-size: 22px;
+  }
+}
+
+/* Smooth transitions when changing tabs */
+.reactions-list-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reactions-list-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.3s ease;
+}
+
+.reactions-list-transition-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reactions-list-transition-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.3s ease;
+}
+
+/* Backdrop click hint */
+@keyframes backdropPulse {
+  0%, 100% {
+    background: rgba(0, 0, 0, 0.6);
+  }
+  50% {
+    background: rgba(0, 0, 0, 0.7);
+  }
+}
+
+.reactions-modal-overlay.closing {
+  animation: modalOverlayFadeOut 0.3s ease;
+}
+
+@keyframes modalOverlayFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+

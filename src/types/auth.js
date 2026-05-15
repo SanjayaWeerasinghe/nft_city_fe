@@ -1,0 +1,1 @@
+export const SET_CYPHER_SECRET = 'SET_CYPHER_SECRET';
